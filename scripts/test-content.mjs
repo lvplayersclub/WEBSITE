@@ -283,3 +283,23 @@ console.log('PASS: RealRank launch - calendar drafts/validation, SEO fields surv
 for(const g of ic.games){if(g.image)assert.ok(g.imageAlt?.lv&&g.imageAlt?.en,'Every game photo has LV/EN alt: '+g.id);for(const p of g.gallery??[]){assert.ok(p.caption.lv&&p.caption.en);assert.ok(fs.existsSync('public'+p.url),'Gallery file exists: '+p.url)}if(g.image?.startsWith('/assets/'))assert.ok(fs.existsSync('public'+g.image),'Hero file exists: '+g.image)}
 const W=load('app/website.tsx').default;for(const lang of ['lv','en']){const h=renderToStaticMarkup(React.createElement(W,{content:{...ic},initialLang:lang,view:'game',gameId:'mma'}));assert.ok(h.includes('alt="'+ic.games.find(g=>g.id==='mma').imageAlt[lang]+'"'));assert.ok(h.includes('class="game-gallery"'));assert.ok(h.includes('title="'));}
 console.log('PASS: RealRank photos - LV/EN alt + title on every game photo, gallery files exist and survive admin saves.');}
+{const {contentSchema}=load('lib/validation.ts');const {tickerItems}=load('lib/announcements.ts');const ic=JSON.parse(fs.readFileSync('lib/initial-content.json','utf8'));
+const c={...ic,announcements:[
+ {id:'a1',kind:'info',text:{lv:'Piektdien strādājam līdz 17:00',en:'Friday we close at 17:00'},published:true,from:'2026-12-01',to:'2026-12-05'},
+ {id:'a2',kind:'alert',text:{lv:'24. decembrī slēgts',en:'Closed on 24 December'},published:true},
+ {id:'a3',kind:'info',text:{lv:'Melnraksts',en:'Draft'},published:false},
+ {id:'a4',kind:'info',text:{lv:'Beidzies',en:'Expired'},published:true,to:'2026-11-30'},
+ {id:'a5',kind:'event',text:{lv:'Turnīrs',en:'Tournament'},published:true,link:'https://example.com/x'}],
+ calendar:[{id:'c1',date:'2026-12-12',start:'19:00',title:{lv:'Galda futbola turnīrs',en:'Table football tournament'},locationId:ic.locations[0].id,type:'tournament',published:true,ticker:true},
+ {id:'c2',date:'2026-12-30',start:'19:00',title:{lv:'Tālu',en:'Far'},locationId:ic.locations[0].id,type:'special',published:true,ticker:true},
+ {id:'c3',date:'2026-12-10',start:'19:00',title:{lv:'Bez joslas',en:'No strip'},locationId:ic.locations[0].id,type:'special',published:true}]};
+const parsed=contentSchema.parse(c);assert.equal(parsed.announcements.length,5,'Announcements survive an admin save');assert.equal(parsed.calendar[0].ticker,true,'Calendar ticker flag survives an admin save');
+assert.equal(contentSchema.safeParse({...c,announcements:[{id:'b',kind:'info',text:{lv:'x',en:''},published:true}]}).success,false,'Published notice needs LV + EN text');
+assert.equal(contentSchema.safeParse({...c,announcements:[{id:'b',kind:'info',text:{lv:'x',en:'x'},published:true,link:'javascript:alert(1)'}]}).success,false,'Unsafe links are rejected');
+const t=tickerItems(c,'lv','2026-12-03');assert.equal(t.map(x=>x.id).join(),'a2,a1,a5,c1','Order: important, notices, events, then calendar; drafts, expired and far events hidden');
+assert.equal(t[1].href,undefined,'Plain notice has no button');assert.equal(t[2].label,'Pieteikties');assert.ok(t[3].text.includes('12. decembrī, 19:00'),'Latvian date in calendar line');assert.ok(t[3].href.startsWith('mailto:lvplayersclub@gmail.com?subject='),'Calendar line signs up by email');
+assert.equal(tickerItems(c,'en','2026-12-06').map(x=>x.id).join(),'a2,a5,c1','Notice disappears after its end date');assert.ok(tickerItems(c,'en','2026-12-03')[3].text.includes('12 December'));
+const W=load('app/website.tsx').default;const h=renderToStaticMarkup(React.createElement(W,{content:c,initialLang:'lv',view:'home',today:'2026-12-03'}));assert.ok(h.includes('class="pc-alertbar"'),'Strip renders on the homepage');assert.ok(h.indexOf('pc-alertbar')<h.indexOf('class="ticker"'),'Strip sits above the yellow ticket strip');assert.ok(!h.includes('✳</span>'),'Star renders as text, not emoji');
+const h2=renderToStaticMarkup(React.createElement(W,{content:{...ic,announcements:[]},initialLang:'lv',view:'home',today:'2026-12-03'}));assert.ok(!h2.includes('pc-alertbar'),'No strip when there is nothing to show');
+const h3=renderToStaticMarkup(React.createElement(W,{content:c,initialLang:'lv',view:'games',today:'2026-12-03'}));assert.ok(!h3.includes('pc-alertbar'),'Strip only on the homepage');
+console.log('PASS: RealRank announcement strip - admin notices + ticked calendar events, date window, order, safe links, homepage only.');}

@@ -5741,5 +5741,6 @@
  ],
  "menuSchemaVersion": 1,
  "gamesSchemaVersion": 1,
- "calendar": []
+ "calendar": [],
+ "announcements": []
 }

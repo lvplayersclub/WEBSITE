@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import type {SiteContent} from '@/lib/types';
-import {upcoming} from '@/lib/calendar';
+import {upcoming,signupHref} from '@/lib/calendar';
 import {locName,pages,EMAIL} from '@/lib/site';
 import Arrow from './arrow';
 type Lang='lv'|'en';
@@ -18,9 +18,9 @@ export default function EventsCalendar({content,lang,limit,today}:{content:SiteC
  return <section className="section pc-cal" id="kalendars">
   <div className="pc-cal-head"><h2>{lv?'KALENDĀRS':'CALENDAR'}</h2>{monthTags.map(m=><span className="pc-cal-tag" key={m}>{m}</span>)}</div>
   {list.length>0&&<div className="pc-cal-filter" role="group" aria-label={lv?'Filtrēt pēc kluba':'Filter by venue'}><button type="button" aria-pressed={!venue} onClick={()=>setVenue('')}>{lv?'Visi':'All'}</button>{content.locations.filter(l=>l.published).map(l=><button type="button" key={l.id} aria-pressed={venue===l.id} onClick={()=>setVenue(l.id)}>{l.shortName?.[lang]||locName(l,lang)}</button>)}</div>}
-  {items.length?<ol className="pc-cal-list">{items.map(i=>{const d=new Date(i.date+'T12:00:00Z');const loc=content.locations.find(l=>l.id===i.locationId);const title=i.title[lang]||i.title.lv;const dmy=i.date.split('-').reverse().join('.');
-   const subject=(lv?'Pieteikums: ':'Sign-up: ')+title+' '+dmy;const body=lv?`Sveiki!\n\nVēlos pieteikties pasākumam "${title}" ${dmy} plkst. ${i.start}${loc?' ('+locName(loc,lang)+')':''}.\n\nVārds:\nCilvēku skaits:\nTālrunis:\n`:`Hi!\n\nI'd like to sign up for "${title}" on ${dmy} at ${i.start}${loc?' ('+locName(loc,lang)+')':''}.\n\nName:\nNumber of people:\nPhone:\n`;
-   const signup=i.link||`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  {items.length?<ol className="pc-cal-list">{items.map(i=>{const d=new Date(i.date+'T12:00:00Z');const loc=content.locations.find(l=>l.id===i.locationId);const title=i.title[lang]||i.title.lv;
+   
+   const signup=signupHref(i,lang,EMAIL,loc?locName(loc,lang):undefined);
    return <li key={i.id} className={'pc-cal-item '+tone[i.type]}>
     <time className="pc-cal-date" dateTime={i.date+'T'+i.start}><b>{String(d.getUTCDate()).padStart(2,'0')}</b><small>{short[lang][d.getUTCMonth()]} · {days[lang][d.getUTCDay()]}</small></time>
     <div className="pc-cal-body"><h3>{title}</h3><p>{i.start}{i.end?'-'+i.end:''}{loc?' · '+loc.address:''}</p>{i.description?.[lang]&&<p>{i.description[lang]}</p>}{(i.price?.[lang]||i.signup?.[lang])&&<p>{[i.price?.[lang],i.signup?.[lang]].filter(Boolean).join(' · ')}</p>}</div>

@@ -1,7 +1,7 @@
 # Browser smoke test (Playwright): cookie bar + Consent Mode, nav/links, language switch, filters, hubs, photos/alt,
 # tickets, contact links, enquiry form, FAQ, menu switch, mobile menu, admin Kalendars save, .ics, signup, 301s, 404.
 # Run: pnpm build && pnpm preview --port 4173, then: python3 scripts/smoke-test.py [base-url]
-# Adds 2 TEST calendar events to the LOCAL database only. Do not run against production.
+# Adds 2 TEST calendar events + 2 TEST notices to the LOCAL database only. Do not run against production.
 import asyncio, json, re, sys, urllib.request
 from playwright.async_api import async_playwright
 B = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:4173'
@@ -200,12 +200,46 @@ async def main():
             if end: await t.nth(1).fill(end)
             sels = it.locator('select'); await sels.nth(0).select_option(index=loc_idx); await sels.nth(1).select_option(typ)
             await it.locator('input[type=checkbox]').first.check()
+            if typ == 'tournament': await it.locator('input[type=checkbox]').nth(1).check()
         await add('TESTS Galda futbola turnīrs', 'TEST Table football tournament', '2026-12-12', '19:00', '', 1, 'tournament')
         await add('TESTS Beer pong vakars', 'TEST Beer pong night', '2026-12-19', '22:00', '02:00', 0, 'beerpong')
+        # Paziņojumi tab: one plain notice + one important notice
+        await a.click('button:has-text("Paziņojumi")'); await a.wait_for_timeout(300)
+        async def ann(lv, en, kind):
+            await a.click('button:has-text("+ Pievienot paziņojumu")'); await a.wait_for_timeout(200)
+            it = a.locator('details.admin-item[open]').first
+            await it.locator('select').first.select_option(kind)
+            ins = it.locator('input:not([type=checkbox]):not([type=date])')
+            await ins.nth(0).fill(lv); await ins.nth(1).fill(en)
+            await it.locator('input[type=checkbox]').first.check()
+        await ann('TESTS Piektdien strādājam līdz 17:00', 'TEST Friday we close at 17:00', 'info')
+        await ann('TESTS 24. decembrī slēgts', 'TEST Closed on 24 December', 'alert')
         save = a.locator('button:has-text("Saglabāt un publicēt")')
         await save.first.click(); await a.wait_for_timeout(2500)
         st = await a.inner_text('body')
         rec('Admin', 'Kalendārs saglabāts', 'Saglabāts un publicēts' in st, re.findall(r'Saglabāts[^\n]*|Neizdevās[^\n]*|Aizpildi[^\n]*', st)[:2])
+
+        # ---------- Announcement strip (A3) ----------
+        await pg.goto(B + '/', wait_until='networkidle')
+        bar = pg.locator('section.pc-alertbar')
+        rec('Josla', 'slīdošā josla zem video sākumlapā', await bar.count() == 1)
+        kinds = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li', 'e=>e.map(x=>x.className.replace("pc-alertbar-item ",""))')
+        rec('Josla', 'secība: svarīgi, paziņojums, pasākums', kinds[:3] == ['is-alert', 'is-info', 'is-event'], kinds)
+        plain = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-info a', 'e=>e.length')
+        rec('Josla', 'paziņojumam bez saites nav pogas', plain == 0)
+        sl = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-event a', 'e=>e.map(x=>x.getAttribute("href"))')
+        rec('Josla', 'kalendāra pasākums ar "Pieteikties" (e-pasts)', sl and sl[0].startswith('mailto:lvplayersclub@gmail.com'), sl[:1])
+        anim = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationName')
+        await pg.click('.pc-alertbar-pause'); await pg.wait_for_timeout(150)
+        st = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationPlayState')
+        rec('Josla', 'kustas un pauzes poga aptur', anim == 'pc-alertbar-move' and st == 'paused' and await pg.get_attribute('.pc-alertbar-pause', 'aria-pressed') == 'true', f'{anim} {st}')
+        order_ok = await pg.evaluate("(()=>{const a=document.querySelector('.pc-alertbar'),t=document.querySelector('.ticker'),h=document.querySelector('.hero');return !!(a&&t&&h&&(h.compareDocumentPosition(a)&4)&&(a.compareDocumentPosition(t)&4))})()")
+        rec('Josla', 'novietojums: video -> josla -> dzeltenā josla', order_ok)
+        await pg.goto(B + '/en', wait_until='networkidle')
+        en = await pg.inner_text('section.pc-alertbar ul:not(.pc-alertbar-copy)')
+        rec('Josla', 'EN teksts', 'TEST CLOSED ON 24 DECEMBER' in en.upper() and '12 DECEMBER' in en.upper(), en[:80])
+        await pg.goto(B + '/speles', wait_until='networkidle')
+        rec('Josla', 'nav citās lapās', await pg.locator('section.pc-alertbar').count() == 0)
 
         # ---------- Public calendar ----------
         await pg.goto(B + '/aktualitates', wait_until='networkidle')
@@ -258,7 +292,7 @@ async def main():
 
         # admin cleanup: remove test events
         await a.goto(B + '/admin', wait_until='networkidle'); await a.click('button:has-text("Kalendārs")')
-        rec('Konsoles kļūdas', 'publiskajās lapās nav JS kļūdu', not [e for e in errors if '/admin' not in e[0] and 'googletagmanager' not in e[1] and 'ERR_FAILED' not in e[1]], [e for e in errors if '/admin' not in e[0] and 'ERR_FAILED' not in e[1]][:6])
+        rec('Konsoles kļūdas', 'publiskajās lapās nav JS kļūdu', not [e for e in errors if '/admin' not in e[0] and 'googletagmanager' not in e[1] and 'ERR_FAILED' not in e[1] and 'neeksiste-lapa' not in e[0]], [e for e in errors if '/admin' not in e[0] and 'ERR_FAILED' not in e[1] and 'neeksiste-lapa' not in e[0]][:6])
         await b.close()
     json.dump(R, open('smoke-result.json', 'w'), ensure_ascii=False)
     print('\nTOTAL', len(R), 'FAIL', sum(1 for x in R if not x[2]))

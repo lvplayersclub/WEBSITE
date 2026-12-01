@@ -16,3 +16,4 @@ dist/
 *.log
 .npmrc
 smoke-result.json
+__pycache__/
