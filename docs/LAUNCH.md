@@ -48,6 +48,11 @@ pnpm exec wrangler secret put SESSION_SECRET   # openssl rand -hex 32
 5. Pirms deploy lokāli: `pnpm build && pnpm preview --port 4173`, tad `python3 scripts/smoke-test.py` (69 pārbaudes: pogas, formas, kalendārs, .ics, slīdošā josla, video, virsraksti, sīkdatnes, 301, 404). 2026-12-01 rezultāts: 69/69. Responsivitāte: `python3 scripts/responsive-audit.py` (2026-12-01: 0 problēmu).
 6. Pēc deploy atver lapu īstā iPhone (Safari) un Android telefonā: video iet pats, nav play ikonas, kustīgā josla kustas, izvēlne atveras un aizveras, lapa neaizlec augšā. Skripts pievieno 2 TEST pasākumus un 2 TEST paziņojumus lokālajā datubāzē, tāpēc pret produkciju to nelaiž.
 
+## Ātrais ceļš (skripti)
+
+- `bash scripts/launch-cloudflare.sh` - 2. un 3. solis vienā reizē: Cloudflare login, D1 + R2 (izveido vai atrod esošos), `database_id` un GA4 ID ielikšana `wrangler.jsonc`, datubāzes tabulas, build + deploy, admin piekļuves (paroles prasa wrangler, skripts tās neredz un neglabā). Drīkst palaist atkārtoti.
+- `python3 scripts/live-check.py <adrese>` - tikai lasa (GET): visas 84 sitemap lapas (200, viens H1, title, canonical, hreflang), robots + noindex pēc hosta, visas vecās lapas 301 vienā solī, 404, drošības galvenes, video, admin. Drīkst palaist pret produkciju. Lokāli produkcijas režīmā: `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=lvplayersclub.lv pnpm preview --port 4173`, tad `python3 scripts/live-check.py http://localhost:4173 --as-prod`.
+
 ## 4. Domēns (Nic.lv -> Cloudflare)
 
 1. Cloudflare -> Add a domain -> `lvplayersclub.lv` -> Free.
