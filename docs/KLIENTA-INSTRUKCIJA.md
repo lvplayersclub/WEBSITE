@@ -24,10 +24,31 @@ Katram pasākumam aizpildi:
 | Cena / ieejas noteikumi | Ieeja ar parasto biļeti | nē |
 | Kā pieteikties | Raksti mums vai piesakies uz vietas | nē |
 | Saite | https://... (ja tukša, "Pieteikties" atver e-pastu uz lvplayersclub@gmail.com) | nē |
+| Rādīt joslā | Atzīmē, ja pasākumam jāparādās slīdošajā joslā zem video. Tas parādās 14 dienas pirms pasākuma, ar pogu "Pieteikties" | nē |
 
 Atzīmē **"Redzams mājaslapā"** un saglabā. Lapā redzami tikai nākamie pasākumi, sākumlapā pirmie 5. Apmeklētājs var nospiest "Pievienot kalendāram" (iPhone, Android, Outlook kalendārs) vai "Pieteikties".
 
 **Ja kalendāru aizpilda RealRank:** atsūtiet visa nākamā mēneša sarakstu pirms mēneša sākuma ar augstāk minēto informāciju katram pasākumam.
+
+## Slīdošā josla zem video (cilne "Paziņojumi")
+
+Josla sākumlapā zem video rāda svarīgāko: slēgšanu, īsāku darba laiku, tuvāko pasākumu. Ja nav neviena aktīva paziņojuma, josla neparādās.
+
+| Lauks | Piemērs | Obligāts |
+|---|---|---|
+| Veids | Paziņojums = balts (darba laiks), Svarīgi = sarkans ar "!" (slēgts), Pasākums = dzeltens | jā |
+| Teksts LV un EN | Piektdien, 5. decembrī, strādājam līdz 17:00 / Friday 5 December we close at 17:00 | jā |
+| Rādīt no / līdz | 2026-12-01 / 2026-12-05 (pēdējā dienā vēl redzams, nākamajā pazūd pats) | nē |
+| Saite pogai | https://..., mailto:... vai /pasakumi. Bez saites pogas nav, tikai teksts | nē |
+| Pogas teksts LV/EN | Pieteikties / Sign up (ja tukšs: Pieteikties vai Uzzināt vairāk) | nē |
+
+Atzīmē **"Redzams joslā"** un saglabā. Josla vispirms rāda sarkanos, tad baltos, tad dzeltenos paziņojumus, beigās kalendāra pasākumus ar atzīmi "Rādīt joslā".
+
+Raksti īsi: viena doma, datums un laiks. Piemēri:
+
+- Paziņojums: "Piektdien, 5. decembrī, strādājam līdz 17:00"
+- Svarīgi: "24. decembrī Players Club Barona ielā slēgts"
+- Pasākums: "Beer pong vakars · 19. decembrī, 22:00 · Barona ielā" + saite
 
 ## Citas cilnes
 

@@ -42,9 +42,9 @@ pnpm exec wrangler secret put SESSION_SECRET   # openssl rand -hex 32
 
 1. GitHub -> Actions -> "Deploy to Cloudflare" -> Run workflow (vai merge PR uz `main`).
 2. Atver `https://playersclub-website.<konts>.workers.dev`. Šis hosts automātiski sūta `noindex` un robots.txt bloķē visu, tāpēc Google to neindeksēs.
-3. `/entry/admin` -> ielogoties -> cilne **Kalendārs** -> pievienot decembra pasākumus -> "Saglabāt un publicēt".
+3. `/entry/admin` -> ielogoties -> cilne **Kalendārs** -> pievienot decembra pasākumus (tuvākajiem atzīmēt "Rādīt joslā") -> cilne **Paziņojumi** -> svētku darba laiks / slēgšana -> "Saglabāt un publicēt".
 4. Pārbaudīt: sākumlapa, `/speles`, 2 spēļu lapas, `/lokacijas/xl`, `/aktualitates` (Pievienot kalendāram lejupielādē .ics), `/edienkarte`, `/faq`, sīkdatņu josla.
-5. Pirms deploy lokāli: `pnpm build && pnpm preview --port 4173`, tad `python3 scripts/smoke-test.py` (55 pārbaudes: pogas, formas, kalendārs, .ics, sīkdatnes, 301, 404). 2026-12-01 rezultāts: 55/55 (vienīgā konsoles kļūda ir apzinātais 404 tests). Skripts pievieno 2 TEST pasākumus lokālajā datubāzē, tāpēc pret produkciju to nelaiž.
+5. Pirms deploy lokāli: `pnpm build && pnpm preview --port 4173`, tad `python3 scripts/smoke-test.py` (63 pārbaudes: pogas, formas, kalendārs, .ics, slīdošā josla, sīkdatnes, 301, 404). 2026-12-01 rezultāts: 63/63. Skripts pievieno 2 TEST pasākumus un 2 TEST paziņojumus lokālajā datubāzē, tāpēc pret produkciju to nelaiž.
 
 ## 4. Domēns (Nic.lv -> Cloudflare)
 
