@@ -178,3 +178,55 @@ html,body{max-width:100%;overflow-x:clip}
 }
 @media (max-width:700px){.website footer a{min-height:44px;display:inline-flex;align-items:center}.website .breadcrumbs a{min-width:44px}}
 @media (max-width:360px){.website .language a{min-width:34px;padding:0}.website .header-actions{gap:6px}}
+/* ===== RealRank 2026-12-01: fixes from device QA run 1 ===== */
+/* #1 mobile menu scrolls when the screen is short (phones in landscape); backdrop closes it */
+.mobile-menu{max-height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mobile-menu-backdrop{position:fixed;inset:56px 0 0 0;z-index:54;background:rgba(0,0,0,.55)}
+.mobile-menu-lang{display:flex;gap:10px;padding-top:16px}
+.mobile-menu-lang a{flex:0 0 auto;min-width:56px;min-height:44px;justify-content:center!important;border:1px solid var(--line);border-radius:12px}
+.mobile-menu-lang a.active{border-color:var(--yellow,#ffe533);color:var(--yellow,#ffe533)}
+/* #7 readable menu links on phones */
+@media (max-width:700px){.website .mobile-menu>a{font-size:20px;font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;min-height:52px;align-items:center}}
+/* #2 header fits down to 195 px (Fold, 200% zoom) */
+@media (max-width:340px){.website .brand-logo{width:104px}}
+@media (max-width:300px){.website .brand-logo{width:88px}.website .language span{display:none}.website .language a{min-width:30px}}
+@media (max-width:250px){.website .language{display:none}.website .brand-logo{width:96px}}
+/* #3 16 px form text so iPhone Safari does not zoom into fields */
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{font-size:16px!important}
+/* #4 touch targets on every touch screen, not only narrow ones */
+@media (pointer:coarse){
+.site-header .brand,.website .language a,.website .menu-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.website .language a,.website .menu-toggle{min-width:44px}
+.website .desktop-nav a,.website .underlink,.website .breadcrumbs a,.website .game-location-tags a,.website .pc-cal-filter button,.website .pc-price-map,.website .socials a,.website .footer-contact,.website .pc-foot-venue a,.website .pc-fb-links a,.website .pc-foot-legal a,.website .pc-cookie-open,.website .pc-contact-card a,.website .game-club-choice a,.website .club-hero-address,.website .club-contact-links a,.website .pc-menu-chips a,.website .phone-link,.website .contact-email a,.website .contact-email button,.website .pc-signup-btn,.website .pc-addcal-btn,.website footer a,.website .games-filters button,.website .pc-cat-links a{min-height:44px;display:inline-flex;align-items:center}
+.website details>summary{min-height:44px;box-sizing:border-box}
+.website p a,.website .pc-venue-info a,.website .pc-copyright a,.website .pc-menu-address a{padding-block:12px}
+}
+/* #6 calendar buttons never poke out of the card */
+.website .pc-cal-actions{min-width:0}
+.website .pc-addcal-btn,.website .pc-signup-btn{max-width:100%;white-space:normal;text-align:left}
+/* #9 lightbox controls stay on screen in landscape */
+.gallery-dialog img{max-height:calc(94svh - 150px);width:auto;max-width:100%;margin-inline:auto;display:block;object-fit:contain}
+@media (max-height:500px){.gallery-dialog{padding-top:44px}.gallery-dialog img{max-height:calc(94svh - 110px)}.gallery-dialog-bottom{margin-top:8px}}
+/* #10 + #18 hero grows with large text and fits landscape phones */
+.hero{height:auto!important;min-height:min(calc(100svh - 56px),900px)}
+.hero .hero-copy{height:auto;min-height:inherit;padding-bottom:110px}
+@media (max-height:500px) and (orientation:landscape){.hero{min-height:calc(100svh - 56px)}.hero .hero-copy{padding-top:24px;padding-bottom:70px}}
+.website .pc-menu-price{white-space:nowrap}
+.website .pc-menu-item,.website .pc-menu-row{flex-wrap:wrap;min-width:0}
+/* #11 reduced motion: show every announcement, stacked, nothing hidden */
+@media (prefers-reduced-motion:reduce){.pc-alertbar-viewport{overflow:visible}.pc-alertbar-track{width:auto}.pc-alertbar-list{flex-wrap:wrap;padding:6px 0}.pc-alertbar-item{white-space:normal;min-height:52px;font-size:24px}.pc-alertbar-star{display:none}}
+/* #12 menu chips: one scrollable row on touch screens and short screens */
+@media (pointer:coarse),(max-height:500px){.pc-menu-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+/* #14 room for Latvian accents in big headings */
+.website h1,.website h2{line-height:.98}
+.hero .hero-slogan{line-height:.94}
+/* #15 FAQ rows centred */
+.website details>summary{align-items:center}
+/* #16 short links stay on one line */
+.website .section-head a.underlink,.website .drinks-strip .btn{white-space:nowrap}
+/* #17 calendar on tablets: buttons on their own row */
+@media (min-width:661px) and (max-width:1100px){.pc-cal-item{grid-template-columns:78px minmax(0,1fr)}.pc-cal-actions{grid-column:2;justify-content:flex-start}}
+/* #19 shorter phone pages */
+@media (max-width:660px){.pc-cat-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:4px}.pc-cat-links a{flex:0 0 auto;white-space:nowrap}.club-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pc-404-head{position:sticky;top:0}
+.pc-404 .inner-hero{padding-top:40px}
