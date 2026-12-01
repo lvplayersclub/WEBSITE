@@ -1,0 +1,6 @@
+import {headers} from 'next/headers';
+import {pages} from '@/lib/site';
+export const metadata={title:'404 | Players Club',robots:{index:false,follow:true}};
+/** Custom 404 with links to the main sections. */
+export default async function NotFound(){const lv=(await headers()).get('x-players-language')!=='en';const l=lv?'lv':'en';const links:[string,string][]=lv?[[pages.home.lv,'Sākums'],[pages.games.lv,'Spēles'],[pages.news.lv,'Pasākumu saraksts'],[pages.drinks.lv,'Ēdienkarte'],[pages.contact.lv,'Kontakti']]:[[pages.home.en,'Home'],[pages.games.en,'Games'],[pages.news.en,'Events calendar'],[pages.drinks.en,'Menu'],[pages.contact.en,'Contact']];
+ return <div className="website pc-404"><main id="main"><section className="inner-hero"><span className="eyebrow">404</span><h1>{lv?'Lapa nav atrasta':'Page not found'}</h1><p>{lv?'Šī lapa ir pārvietota vai vairs nepastāv. Izvēlies, kurp doties tālāk:':'This page has moved or no longer exists. Pick where to go next:'}</p><div className="pc-cta-row" style={{justifyContent:'flex-start'}}>{links.map(([u,t])=><a key={u} className="btn" href={u}>{t}</a>)}</div><p style={{marginTop:24}}><a className="underlink" href={'tel:+37128775132'}>+371 28775132</a> · <a className="underlink" href="mailto:lvplayersclub@gmail.com">lvplayersclub@gmail.com</a></p><p lang={l}></p></section></main></div>}

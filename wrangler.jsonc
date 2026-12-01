@@ -9,7 +9,8 @@
   "workers_dev": true,
   "assets": {
     "directory": "./public",
-    "run_worker_first": true
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/_next/static/*", "!/assets/*", "!/favicon.ico"]
   },
   "d1_databases": [
     {
@@ -25,6 +26,11 @@
       "bucket_name": "playersclub-uploads"
     }
   ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "",
+    "SITE_NOINDEX": "0",
+    "HTML_CACHE_SECONDS": "120"
+  },
   "observability": {
     "enabled": true
   }
