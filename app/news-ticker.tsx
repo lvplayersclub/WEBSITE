@@ -1,5 +1,4 @@
 'use client';
-import {useState} from 'react';
 import type {SiteContent} from '@/lib/types';
 import {tickerItems,type TickerItem} from '@/lib/announcements';
 import Arrow from './arrow';
@@ -15,21 +14,19 @@ function Item({i,hidden}:{i:TickerItem;hidden?:boolean}){
   </li>;
 }
 
-/** A3 moving strip under the homepage video. Renders nothing when there are no active lines. */
+/** A3 moving strip under the homepage video. Always moving (no pause button, Martins 2026-12-01); it only holds still while the pointer or keyboard focus is on it, so the Pieteikties link can be clicked. Renders nothing when there are no active lines. */
 export default function NewsTicker({content,lang,today}:{content:SiteContent;lang:'lv'|'en';today:string}){
-  const [paused,setPaused]=useState(false);
   const items=tickerItems(content,lang,today);
   if(!items.length)return null;
   const lv=lang==='lv';
   const chars=items.reduce((n,i)=>n+i.text.length+(i.label?.length||0)+8,0);
   const seconds=Math.max(20,Math.round(chars*0.32));
-  return <section className={'pc-alertbar'+(paused?' is-paused':'')} aria-label={lv?'Aktuāli':'News'}>
+  return <section className="pc-alertbar" aria-label={lv?'Aktuāli':'News'}>
     <div className="pc-alertbar-viewport">
       <div className="pc-alertbar-track" style={{animationDuration:seconds+'s'}}>
         <ul className="pc-alertbar-list">{items.map(i=><Item key={i.id} i={i}/>)}</ul>
         <ul className="pc-alertbar-list pc-alertbar-copy" aria-hidden="true">{items.map(i=><Item key={i.id} i={i} hidden/>)}</ul>
       </div>
     </div>
-    <button type="button" className="pc-alertbar-pause" aria-pressed={paused} aria-label={paused?(lv?'Turpināt slīdēšanu':'Resume scrolling'):(lv?'Apturēt slīdēšanu':'Pause scrolling')} onClick={()=>setPaused(p=>!p)}>{paused?'▷':'Ⅱ'}</button>
   </section>;
 }

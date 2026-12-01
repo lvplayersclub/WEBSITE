@@ -177,10 +177,9 @@ async def main():
 
         # ---------- Video control ----------
         await pg.goto(B + '/', wait_until='networkidle')
-        if await pg.locator('button.video-control').count():
-            await pg.click('button.video-control'); await pg.wait_for_timeout(200)
-            paused = await pg.evaluate("(document.querySelector('video')||{}).paused")
-            rec('Sākumlapa', 'video pauzes poga', paused is True)
+        await pg.wait_for_timeout(800)
+        playing = await pg.evaluate("(()=>{const v=document.querySelector('video.hero-video');return !!v&&!v.paused&&v.muted})()")
+        rec('Sākumlapa', 'video atskaņojas pats (bez pogas)', playing and await pg.locator('button.video-control').count() == 0)
 
         # ---------- Admin: login + Kalendārs save ----------
         c = creds()
@@ -229,10 +228,10 @@ async def main():
         rec('Josla', 'paziņojumam bez saites nav pogas', plain == 0)
         sl = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-event a', 'e=>e.map(x=>x.getAttribute("href"))')
         rec('Josla', 'kalendāra pasākums ar "Pieteikties" (e-pasts)', sl and sl[0].startswith('mailto:lvplayersclub@gmail.com'), sl[:1])
-        anim = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationName')
-        await pg.click('.pc-alertbar-pause'); await pg.wait_for_timeout(150)
-        st = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationPlayState')
-        rec('Josla', 'kustas un pauzes poga aptur', anim == 'pc-alertbar-move' and st == 'paused' and await pg.get_attribute('.pc-alertbar-pause', 'aria-pressed') == 'true', f'{anim} {st}')
+        await pg.mouse.move(5, 5)
+        anim = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationName+" "+getComputedStyle(e).animationPlayState')
+        btns = await pg.locator('.pc-alertbar-pause, .video-control').count()
+        rec('Josla', 'kustas pati, bez pauzes pogām (joslā un video)', anim == 'pc-alertbar-move running' and btns == 0, f'{anim}, pogas: {btns}')
         order_ok = await pg.evaluate("(()=>{const a=document.querySelector('.pc-alertbar'),h=document.querySelector('.hero');return !!(a&&h&&!document.querySelector('.ticker')&&a.previousElementSibling===h)})()")
         rec('Josla', 'novietojums: uzreiz zem video, dzeltenās joslas vairs nav', order_ok)
         await pg.goto(B + '/en', wait_until='networkidle')
