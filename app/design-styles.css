@@ -1,7 +1,7 @@
 .website{background:var(--black);color:var(--cream);font-family:var(--body);font-size:var(--body-desktop);min-height:100svh}
-.website h1,.website .hero h1,.website .inner-hero h1,.website .inner-hero.compact h1{font-family:var(--display);font-size:var(--hero-desktop);overflow-wrap:anywhere}
-.website h2,.website .play-copy h2,.website .drinks-strip h2,.website .party-options h2,.website .inquiry h2{font-family:var(--display);font-size:var(--section-desktop);overflow-wrap:anywhere}
-.website h3,.website .event-card h3,.website .empty-news h3{font-family:var(--display);font-size:var(--subheading-desktop);overflow-wrap:anywhere}
+.website h1,.website .hero h1,.website .inner-hero h1,.website .inner-hero.compact h1{font-family:var(--display);font-size:var(--hero-desktop);overflow-wrap:normal;word-break:normal;hyphens:manual}
+.website h2,.website .play-copy h2,.website .drinks-strip h2,.website .party-options h2,.website .inquiry h2{font-family:var(--display);font-size:var(--section-desktop);overflow-wrap:normal;word-break:normal;hyphens:manual}
+.website h3,.website .event-card h3,.website .empty-news h3{font-family:var(--display);font-size:var(--subheading-desktop);overflow-wrap:normal;word-break:normal;hyphens:manual}
 .website .location-image-title h3{font-size:calc(var(--subheading-desktop) * 1.4)}
 .website p,.website .hero-copy p,.website .location-body>p,.website .play-copy p,.website .party-copy p,.website .event-card p,.website .empty-news p,.website .drinks-strip p,.website .faqs p,.website .party-options p,.website .inner-hero>p{font-size:var(--body-desktop);line-height:var(--body-leading)}
 .website .btn,.website .btn.small,.website .location-buttons .btn{font-size:var(--button-desktop);font-family:var(--body)}
@@ -135,3 +135,16 @@
 
 /* Hero video always plays: no pause button, hide the iOS start-playback overlay */
 .hero-video::-webkit-media-controls-start-playback-button,.hero-video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
+
+/* RealRank 2026-12-01: hero video shows only once it really plays (no iOS play icon over the poster) */
+.hero-video{opacity:0;transition:opacity .5s ease}.hero-video.is-playing{opacity:1}
+/* Headings never break inside a word (a script shrinks any heading whose longest word would not fit) */
+.website h1,.website h2,.website h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (max-width:660px){.website .inner-hero h1{font-size:clamp(38px,12vw,95px)}}
+/* Event enquiry form: fields never overlap; one column on phones */
+.inquiry-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inquiry-form label{min-width:0}
+.inquiry-form input,.inquiry-form select,.inquiry-form textarea{box-sizing:border-box;min-width:0;max-width:100%}
+.inquiry-form input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
+.inquiry-form input[type=date]::-webkit-date-and-time-value{text-align:left}
+@media (max-width:560px){.inquiry-form .form-grid{grid-template-columns:minmax(0,1fr)}}

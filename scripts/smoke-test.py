@@ -140,7 +140,7 @@ async def main():
         if await msg.count(): await msg.fill('Korporatīvais vakars')
         await f.locator('button[type=submit]').click(); await pg.wait_for_timeout(600)
         body = await pg.inner_text('main') if await pg.locator('main').count() else await pg.inner_text('body')
-        rec('Pasākumu forma', 'iesniegšana sagatavo e-pastu un parāda apstiprinājumu', re.search(r'sagatavot|e-pasta programm|atvērt|Nokopēt', body, re.I) is not None, nav_to[:1])
+        rec('Pasākumu forma', 'iesniegšana atver e-pastu un parāda apstiprinājumu', re.search(r'sagatavot|e-pasta programm|atvērt|Nokopēt', body, re.I) is not None, nav_to[:1])
         rec('Pasākumu forma', '"Nokopēt e-pastu" rezerves poga', await pg.locator('button:has-text("Nokopēt e-pastu")').count() >= 1)
 
         # ---------- FAQ ----------
@@ -174,6 +174,27 @@ async def main():
         ow = await m.evaluate('document.documentElement.scrollWidth>window.innerWidth+1')
         rec('Mobilā izvēlne', 'nav horizontālā scroll 390px', not ow)
         await m.close()
+
+        # ---------- Headings never break inside a word (phones) ----------
+        WORDCHECK = '''(()=>{const bad=[];document.querySelectorAll('h1,h2,h3').forEach(h=>{if(!h.offsetParent)return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const re=/[^\\s\\-‐–]+/g;let m;while(m=re.exec(n.data)){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);const tops=new Set([...r.getClientRects()].map(x=>Math.round(x.top)));if(tops.size>1)bad.push(m[0])}}if(h.scrollWidth>h.clientWidth+1)bad.push('overflow:'+h.textContent.slice(0,30))});return bad})()'''
+        for width in (360, 390):
+            ph = await ctx.new_page(); await ph.set_viewport_size({'width': width, 'height': 800})
+            broken = []
+            for u in ['/', '/en', '/pasakumi', '/en/events', '/speles', '/speles/galda-speles', '/speles/arkades-un-konsoles', '/en/games/arcade-and-consoles', '/speles/minigolfa-four-in-a-row', '/en/games/basketball-four-in-a-row', '/edienkarte', '/aktualitates', '/idejas-autori', '/faq', '/sazinaties', '/darba-laiks', '/privatuma-politika', '/lokacijas/xl', '/lokacijas/barona']:
+                await ph.goto(B + u, wait_until='networkidle'); await ph.wait_for_timeout(300)
+                for w in await ph.evaluate(WORDCHECK): broken.append(f'{u}: {w}')
+            rec('Virsraksti', f'{width}px: neviens vārds netiek pārdalīts', not broken, broken[:5])
+            await ph.close()
+        # ---------- Event enquiry form layout + button text ----------
+        ph = await ctx.new_page(); await ph.set_viewport_size({'width': 390, 'height': 800})
+        await ph.goto(B + '/pasakumi', wait_until='networkidle')
+        boxes = await ph.eval_on_selector_all('form.inquiry-form input, form.inquiry-form select, form.inquiry-form textarea', 'e=>e.map(x=>{const r=x.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]})')
+        overlap = [ (i,j) for i in range(len(boxes)) for j in range(i+1,len(boxes)) if boxes[i][0] < boxes[j][2]-1 and boxes[j][0] < boxes[i][2]-1 and boxes[i][1] < boxes[j][3]-1 and boxes[j][1] < boxes[i][3]-1 ]
+        inside = all(b[2] <= 390 for b in boxes)
+        rec('Pasākumu forma', '390px: lauki nepārklājas un nav ārpus ekrāna', not overlap and inside, overlap)
+        btxt = await ph.inner_text('form.inquiry-form button[type=submit]')
+        rec('Pasākumu forma', 'poga "Sūtīt e-pastu"', 'Sūtīt e-pastu' in btxt, btxt)
+        await ph.close()
 
         # ---------- Video control ----------
         await pg.goto(B + '/', wait_until='networkidle')
