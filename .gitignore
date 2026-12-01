@@ -17,3 +17,4 @@ dist/
 .npmrc
 smoke-result.json
 __pycache__/
+responsive-result.json
