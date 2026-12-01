@@ -56,14 +56,15 @@ for loc in locs:
     path = urllib.parse.urlparse(loc).path or '/'
     s, h, body = get(path)
     h1 = len(re.findall(r'<h1[\s>]', body))
-    title = re.search(r'<title>[^<]{5,}</title>', body)
-    canon = re.search(r'<link rel="canonical" href="https://lvplayersclub\.lv[^"]*"', body)
-    hreflang = 'hreflang=' in body
+    head = body[:body.find('</head>')]
+    title = re.search(r'<title>[^<]{5,}</title>', head)
+    canon = re.search(r'<link rel="canonical" href="https://lvplayersclub\.lv[^"]*"', head)
+    hreflang = re.search(r'hreflang="x-default"', head, re.I) is not None
     robots_hdr = h.get('X-Robots-Tag', h.get('x-robots-tag', ''))
     noindex_ok = ('noindex' not in robots_hdr) if IS_PROD else ('noindex' in robots_hdr)
     if not (s == 200 and h1 == 1 and title and canon and hreflang and noindex_ok):
         bad.append(f'{path} status={s} h1={h1} title={bool(title)} canonical={bool(canon)} hreflang={hreflang} robots="{robots_hdr}"')
-rec('pages', f'{len(locs)} pages: 200, one H1, title, canonical, hreflang, right index header', not bad, bad[:5])
+rec('pages', f'{len(locs)} pages: 200, one H1; title, canonical, hreflang inside <head>; right index header', not bad, bad[:5])
 
 # 301s from the old site (lib/site.ts)
 site_ts = (ROOT / 'lib' / 'site.ts').read_text()

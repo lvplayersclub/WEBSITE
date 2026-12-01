@@ -264,3 +264,9 @@ html.pc-menu-open .pc-cookie{display:none}
 
 @media (max-width:330px){.website .drink-ring{width:min(220px,70vw);height:min(220px,70vw);font-size:30px}.website .drink-ring .pc-arrow{margin-left:0}}
 @media (max-width:300px){.website .drinks-strip{padding:28px 18px}.website .drinks-strip .btn [data-edit-key]{white-space:normal}.website .drinks-strip .btn{gap:12px}}
+
+/* launch SEO/perf pass 2026-12-01 */
+.website .hero{background-image:var(--hero-poster)}
+@media (max-width:760px){.website .hero{background-image:var(--hero-poster-sm,var(--hero-poster))}}
+.website .language,.language{color:#9a9a90}
+.website .game-showcase-copy p{font-size:12px}
