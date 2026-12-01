@@ -251,7 +251,7 @@ async def main():
         bar = pg.locator('section.pc-alertbar')
         rec('Josla', 'slīdošā josla zem video sākumlapā', await bar.count() == 1)
         kinds = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li', 'e=>e.map(x=>x.className.replace("pc-alertbar-item ",""))')
-        rec('Josla', 'secība: svarīgi, paziņojums, pasākums', kinds[:3] == ['is-alert', 'is-info', 'is-event'], kinds)
+        rec('Josla', 'secība: svarīgi, paziņojums, pasākums', [x for i, x in enumerate(kinds) if x not in kinds[:i]] == ['is-alert', 'is-info', 'is-event'], kinds)
         plain = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-info a', 'e=>e.length')
         rec('Josla', 'paziņojumam bez saites nav pogas', plain == 0)
         sl = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-event a', 'e=>e.map(x=>x.getAttribute("href"))')

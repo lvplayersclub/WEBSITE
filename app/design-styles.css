@@ -195,7 +195,8 @@ html,body{max-width:100%;overflow-x:clip}
 .inquiry-form input,.inquiry-form select,.inquiry-form textarea{font-size:16px!important}
 /* #4 touch targets on every touch screen, not only narrow ones */
 @media (pointer:coarse){
-.site-header .brand,.website .language a,.website .menu-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.site-header .brand,.website .language a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.website .menu-toggle{min-height:44px}
 .website .language a,.website .menu-toggle{min-width:44px}
 .website .desktop-nav a,.website .underlink,.website .breadcrumbs a,.website .game-location-tags a,.website .pc-cal-filter button,.website .pc-price-map,.website .socials a,.website .footer-contact,.website .pc-foot-venue a,.website .pc-fb-links a,.website .pc-foot-legal a,.website .pc-cookie-open,.website .pc-contact-card a,.website .game-club-choice a,.website .club-hero-address,.website .club-contact-links a,.website .pc-menu-chips a,.website .phone-link,.website .contact-email a,.website .contact-email button,.website .pc-signup-btn,.website .pc-addcal-btn,.website footer a,.website .games-filters button,.website .pc-cat-links a{min-height:44px;display:inline-flex;align-items:center}
 .website details>summary{min-height:44px;box-sizing:border-box}
@@ -230,3 +231,36 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:660px){.pc-cat-links{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:4px}.pc-cat-links a{flex:0 0 auto;white-space:nowrap}.club-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .pc-404-head{position:sticky;top:0}
 .pc-404 .inner-hero{padding-top:40px}
+
+/* ===== RealRank 2026-12-01: fixes from device QA run 2 ===== */
+/* NEW-1/#8: scroll lock on <html> (body lock broke the sticky header); header stays on screen */
+html.pc-menu-open{overflow:hidden}
+html.pc-menu-open .site-header{position:sticky;top:0}
+/* NEW-7: no cookie bar on top of the open menu */
+html.pc-menu-open .pc-cookie{display:none}
+/* NEW-3: hide header LV/EN below 270 px (they are inside the menu) */
+@media (max-width:270px){.website .site-header .language{display:none}}
+/* #10: hero grows with large text on phones too */
+.website .hero{max-height:none!important}
+/* #12 + #19: chip rows really scroll in one line */
+@media (pointer:coarse),(max-height:500px){.website .pc-menu-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.website .pc-menu-chips a{flex:0 0 auto}}
+@media (max-width:660px){.website .pc-cat-links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.website .pc-cat-links a{flex:0 0 auto}}
+/* #16: inner editable span must not undo nowrap */
+.website .section-head a.underlink [data-edit-key],.website .drinks-strip .btn [data-edit-key]{white-space:nowrap}
+/* #18: landscape phone hero shows its button without scrolling */
+@media (max-height:500px) and (orientation:landscape){.website .hero .hero-slogan{font-size:clamp(40px,11vh,64px)}.website .hero .hero-copy p{margin-bottom:12px}.website .hero .home-heading{margin-bottom:4px}.website .hero .eyebrow{margin-bottom:8px}}
+/* NEW-6 / #9: VIP lightbox controls stay visible in landscape; no browser swipe-back inside dialogs */
+.vip-photo-dialog img{max-height:calc(94svh - 110px)}
+.gallery-dialog,.vip-photo-dialog{overscroll-behavior:contain;touch-action:pan-y}
+/* NEW-8: nothing clipped at 200% zoom */
+.website dd,.website dt{min-width:0;overflow-wrap:anywhere}
+.website .btn{max-width:100%}
+.website .pc-faq-aside .btn,.website .pc-cal-chip{white-space:normal}
+/* NEW-9: same menu look in every orientation; readable LV/EN buttons */
+.website .mobile-menu>a{font-size:20px;font-family:var(--display);text-transform:uppercase;letter-spacing:.02em;min-height:52px;align-items:center}
+.website .mobile-menu-lang a{font-size:16px;font-weight:700}
+/* NEW-10 + #4 leftovers */
+@media (pointer:coarse){.website .location-address a{padding-block:12px}.website .nav-party{min-height:44px;white-space:nowrap}}
+
+@media (max-width:330px){.website .drink-ring{width:min(220px,70vw);height:min(220px,70vw);font-size:30px}.website .drink-ring .pc-arrow{margin-left:0}}
+@media (max-width:300px){.website .drinks-strip{padding:28px 18px}.website .drinks-strip .btn [data-edit-key]{white-space:normal}.website .drinks-strip .btn{gap:12px}}

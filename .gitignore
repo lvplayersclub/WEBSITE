@@ -18,3 +18,4 @@ dist/
 smoke-result.json
 __pycache__/
 responsive-result.json
+resp_out.json
