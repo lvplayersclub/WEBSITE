@@ -148,3 +148,33 @@
 .inquiry-form input[type=date]{-webkit-appearance:none;appearance:none;display:block;text-align:left}
 .inquiry-form input[type=date]::-webkit-date-and-time-value{text-align:left}
 @media (max-width:560px){.inquiry-form .form-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* RealRank 2026-12-01 (Martins picked option 2): location label = outline pill with pin */
+.website .location-area{top:18px;left:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border:1.5px solid var(--yellow,#ffe533);border-radius:999px;background:rgba(11,12,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--cream,#f6f4e9);font-family:var(--display);font-weight:700;font-size:22px;line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.website .location-area svg{color:var(--yellow,#ffe533);flex:none}
+@media (min-width:900px){.website .location-area{top:24px;left:24px;font-size:24px}}
+/* Price cards (option 2): smaller outline button + where you buy */
+.pc-price-buy{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin-top:18px}
+.pc-buy-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;padding:0 18px;border:1.5px solid var(--yellow,#ffe533);border-radius:12px;color:var(--yellow,#ffe533);font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+.pc-buy-btn:hover,.pc-buy-btn:focus-visible{background:var(--yellow,#ffe533);color:var(--black,#0b0c0a)}
+.pc-buy-note{color:var(--muted,#aaa99e);font-size:13px}
+
+/* RealRank 2026-12-01: responsive safety net - nothing may push the page sideways on any screen */
+html,body{max-width:100%;overflow-x:clip}
+.website section>*,.website article,.website [class*="grid"]>*,.website [class*="-list"]>*{min-width:0}
+.website img,.website video,.website iframe,.website table{max-width:100%}
+.hero-copy>*{max-width:100%}
+.party-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:660px){.party-options{grid-template-columns:minmax(0,1fr)}}
+.review-score{flex-wrap:wrap;min-width:0}
+/* RealRank 2026-12-01: touch targets at least 44px on phones (Apple/Google guideline) */
+@media (max-width:700px){
+.site-header .brand,.website .language a,.website .menu-toggle{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.website .language a,.website .menu-toggle{min-width:44px}
+.website .underlink,.website .breadcrumbs a,.website .game-location-tags a,.website .pc-cal-filter button,.website .pc-price-map,.website .socials a,.website .footer-contact,.website .pc-foot-venue a,.website .pc-fb-links a,.website .pc-foot-legal a,.website .pc-cookie-open,.website .pc-contact-card a,.website .game-club-choice a,.website .club-hero-address,.website .club-contact-links a,.website .pc-menu-chips a,.website .phone-link,.website .contact-email a,.website .contact-email button,.website .pc-signup-btn,.website .pc-addcal-btn{min-height:44px;display:inline-flex;align-items:center}
+.website .pc-menu-chips a,.website .pc-cal-filter button,.website .game-location-tags a{justify-content:center}
+.website details>summary{min-height:44px;box-sizing:border-box}
+.website p a,.website .pc-venue-info a,.website .pc-copyright a,.website .pc-menu-address a{padding-block:12px}
+}
+@media (max-width:700px){.website footer a{min-height:44px;display:inline-flex;align-items:center}.website .breadcrumbs a{min-width:44px}}
+@media (max-width:360px){.website .language a{min-width:34px;padding:0}.website .header-actions{gap:6px}}

@@ -196,6 +196,13 @@ async def main():
         rec('Pasākumu forma', 'poga "Sūtīt e-pastu"', 'Sūtīt e-pastu' in btxt, btxt)
         await ph.close()
 
+        # ---------- Price buttons + location labels (option 2) ----------
+        await pg.goto(B + '/', wait_until='networkidle')
+        pb = await pg.eval_on_selector_all('#cenas a.pc-buy-btn', 'e=>e.map(x=>[x.innerText.trim().toUpperCase(),x.getAttribute("href")])')
+        rec('Cenas', 'pogas "Pirkt biļeti" ved uz biļešu veikalu', len(pb) == 2 and all(t.startswith('PIRKT BIĻETI') and h.startswith('https://') for t, h in pb), pb)
+        la = await pg.eval_on_selector_all('.location-card .location-area', 'e=>e.map(x=>[x.innerText.trim(),!!x.querySelector("svg")])')
+        rec('Lokācijas', 'birkas ar ikonu: Vecrīga / Barona iela', [x[0].upper() for x in la] == ['VECRĪGA', 'BARONA IELA'] and all(x[1] for x in la), la)
+
         # ---------- Video control ----------
         await pg.goto(B + '/', wait_until='networkidle')
         await pg.wait_for_timeout(800)
