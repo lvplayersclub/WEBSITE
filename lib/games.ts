@@ -22,3 +22,5 @@ export function findGame(c:SiteContent,lang:'lv'|'en',slug:string){return getGam
 export function initialGameLocationIds(g:Game):string[]{if(g.id==='minigolf')return ['barona'];if(['novuss','rodeo'].includes(g.id))return ['xl'];return ['darts','pool','racing','table-tennis','air-hockey','xbox','playstation','seated-football','arcades'].includes(g.id)?['xl','barona']:[]}
 export function gameLocations(g:Game,c:SiteContent){const ids=g.locationIds??initialGameLocationIds(g);return c.locations.filter(l=>l.published&&ids.includes(l.id))}
 export function getGames(c:SiteContent){const base=c.games??defaultGames.map(g=>g.id==='racing'&&c.images?.games?{...g,image:c.images.games}:g);return (c.gamesSchemaVersion===1?base:[...base,...specialGames.filter(g=>c.locations.some(l=>g.locationIds?.includes(l.id))&&!base.some(x=>x.id===g.id))]).map(g=>g.locationIds!==undefined?g:{...g,locationIds:initialGameLocationIds(g).filter(id=>c.locations.some(l=>l.id===id))})}
+
+export function gameAlt(g:Game,lang:'lv'|'en'){return g.imageAlt?.[lang]||(g.title[lang]+(lang==='lv'?' Players Club Rīgā':' at Players Club Riga'))}

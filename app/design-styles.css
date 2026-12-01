@@ -109,3 +109,8 @@
 /* Mobile: never break words inside headings (full mobile pass #78 pending A/B/C) */
 .website h1,.website h2,.website h3{overflow-wrap:normal;word-break:normal;hyphens:manual}
 @media (max-width:660px){.website .inner-hero.compact h1{font-size:clamp(40px,12vw,64px)}.website .game-showcase-copy h3{font-size:clamp(17px,5.2vw,22px)}.website .pc-cal-actions a{min-height:44px;display:inline-flex;align-items:center}}
+/* RealRank: game page photo gallery */
+.game-media{display:flex;flex-direction:column;gap:12px}
+.game-media>img{width:100%;height:auto;border-radius:var(--radius,14px);object-fit:cover}
+.game-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.game-gallery img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px}

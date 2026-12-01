@@ -34,6 +34,10 @@ Atzīmē **"Redzams mājaslapā"** un saglabā. Lapā redzami tikai nākamie pas
 - **Aktualitātes** - jaunumi ar attēlu (piemēram, mēneša plakāts). Pievieno attēlam aprakstu (alt).
 - **Lokācijas** - cenas, studentu cenas, darba laiks, biļešu saites, galerijas, VIP telpas.
 - **Spēles** - nosaukums, īsais apraksts kartītei, garais apraksts, foto, kurā klubā spēle ir. Garajā aprakstā rindiņa, kas sākas ar `## `, kļūst par virsrakstu.
+  - **Bildes alt teksts** - īsi apraksti, kas redzams bildē, un pieliec "Players Club Rīgā" (EN: "at Players Club Riga"). Piemērs: "Šaha galds ar stikla figūrām Players Club Rīgā".
+  - **Papildu bildes** - līdz 8 bildēm zem galvenās. Katrai aizpildi alt tekstu LV un EN.
+  - **Bilžu faili** - WebP vai JPG, platums līdz 1600 px, izmērs līdz 300 KB. Faila nosaukumā raksti, kas tajā redzams, piemēram `players-club-sahs-riga.webp`.
+  - **SEO title un meta description** - Google rezultātu virsraksts un apraksts. Title līdz 60 zīmēm, apraksts 140-160 zīmes, abos piemin "Rīgā" (EN "Riga"). Lapas H1 paliek spēles nosaukums.
 - **Ēdienkartes un dzērienkartes** - ēdienkarte kā teksts (kategorijas, nosaukums, apraksts, cena).
 - **Video un sociālie tīkli** - sākumlapas video un sociālo tīklu saites.
 - **Editing mode** - fonti, izmēri un krāsas.
@@ -42,7 +46,7 @@ Ja aktualitātei vai pasākumam noņem ķeksīti "Redzams mājaslapā", tas pali
 
 ## Ko nemainīt administrācijā
 
-SEO virsraksti (title), meta apraksti, lapu adreses, privātuma politika un noteikumi ir kodā. Par šīm izmaiņām raksti RealRank.
+Galveno lapu SEO virsraksti un meta apraksti, lapu adreses, privātuma politika un noteikumi ir kodā. Spēļu lapu adreses vari mainīt administrācijā, bet publicētai spēlei vecā saite pārstās strādāt, tāpēc pirms tam raksti RealRank, lai pievienojam 301 pāradresāciju.
 
 ## GitHub un Cloudflare
 
