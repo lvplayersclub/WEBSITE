@@ -29,6 +29,7 @@ pnpm exec wrangler r2 bucket create playersclub-uploads
 ```
 
 - D1 izveides komanda parāda `database_id`. Ieliec to `wrangler.jsonc` laukā `d1_databases[0].database_id` un commit.
+- Bez īsta `database_id` deploy apstājas (`scripts/check-config.mjs`) - tā ir drošība, nevis kļūda.
 - `wrangler.jsonc` -> `vars.GA_MEASUREMENT_ID` = klienta `G-...` ID (commit) vai Cloudflare: Workers -> playersclub-website -> Settings -> Variables.
 - Admin paroles (ievada klients vai Martins pats, nekad čatā):
 
@@ -44,7 +45,8 @@ pnpm exec wrangler secret put SESSION_SECRET   # openssl rand -hex 32
 2. Atver `https://playersclub-website.<konts>.workers.dev`. Šis hosts automātiski sūta `noindex` un robots.txt bloķē visu, tāpēc Google to neindeksēs.
 3. `/entry/admin` -> ielogoties -> cilne **Kalendārs** -> pievienot decembra pasākumus (tuvākajiem atzīmēt "Rādīt joslā") -> cilne **Paziņojumi** -> svētku darba laiks / slēgšana -> "Saglabāt un publicēt".
 4. Pārbaudīt: sākumlapa, `/speles`, 2 spēļu lapas, `/lokacijas/xl`, `/aktualitates` (Pievienot kalendāram lejupielādē .ics), `/edienkarte`, `/faq`, sīkdatņu josla.
-5. Pirms deploy lokāli: `pnpm build && pnpm preview --port 4173`, tad `python3 scripts/smoke-test.py` (63 pārbaudes: pogas, formas, kalendārs, .ics, slīdošā josla, sīkdatnes, 301, 404). 2026-12-01 rezultāts: 63/63. Skripts pievieno 2 TEST pasākumus un 2 TEST paziņojumus lokālajā datubāzē, tāpēc pret produkciju to nelaiž.
+5. Pirms deploy lokāli: `pnpm build && pnpm preview --port 4173`, tad `python3 scripts/smoke-test.py` (69 pārbaudes: pogas, formas, kalendārs, .ics, slīdošā josla, video, virsraksti, sīkdatnes, 301, 404). 2026-12-01 rezultāts: 69/69. Responsivitāte: `python3 scripts/responsive-audit.py` (2026-12-01: 0 problēmu).
+6. Pēc deploy atver lapu īstā iPhone (Safari) un Android telefonā: video iet pats, nav play ikonas, kustīgā josla kustas, izvēlne atveras un aizveras, lapa neaizlec augšā. Skripts pievieno 2 TEST pasākumus un 2 TEST paziņojumus lokālajā datubāzē, tāpēc pret produkciju to nelaiž.
 
 ## 4. Domēns (Nic.lv -> Cloudflare)
 
@@ -82,7 +84,8 @@ Publiskās HTML lapas Cloudflare kešo `HTML_CACHE_SECONDS` sekundes (noklusēju
 ## Zināmie atvērtie punkti (master sheet)
 
 - Privātuma politika un noteikumi: melnraksti lapā (`lib/pages-content.ts`), jāapstiprina klientam / juristam.
-- 13 jaunajām spēlēm vajag foto (Martins: mape `Speles bildes` / `optimized`).
-- Mobilās spēļu kartītes (A/B/C) un pilna mobilā pārbaude.
+- 6 spēlēm vajag foto no klienta: Kuģīši, Klasiskais novuss, Galda hokejs, Galda futbols, Minigolfa biljards, Futbola biljards.
+- Mobilās spēļu kartītes (A/B/C) - Martina izvēle. Pilnā mobilā pārbaude izdarīta (docs/qa).
+- Otrais telefons +371 22089588 - kurai lokācijai?
 - XL nosaukums "Players Club XL Vecrīgā" - apstiprināt.
 - Vecais blog raksts `/forsakas-izklaides-vietas-riga-sobrid/` jaunajā lapā nav (pāradresēts uz sākumu); blogs ir nākamais posms.
