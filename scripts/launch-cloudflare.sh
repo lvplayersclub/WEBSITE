@@ -47,7 +47,12 @@ fi
 echo "database_id = $DB_ID"
 
 say "4/8 R2 bucket playersclub-uploads"
-if $W r2 bucket list 2>/dev/null | grep -q "playersclub-uploads"; then echo "exists"; else $W r2 bucket create playersclub-uploads; fi
+if [[ -n "${SKIP_R2:-}" ]]; then
+  echo "R2 skipped for now: the account owner must enable R2 in the Cloudflare dashboard first."
+  echo "The site works without it; only admin photo/file uploads are off. Run this script again without SKIP_R2 once R2 is on."
+  node -e 'const fs=require("fs");const p="wrangler.jsonc";const c=JSON.parse(fs.readFileSync(p,"utf8"));delete c.r2_buckets;fs.writeFileSync(p,JSON.stringify(c,null,2)+"\n")'
+  export ALLOW_NO_R2=1
+elif $W r2 bucket list 2>/dev/null | grep -q "playersclub-uploads"; then echo "exists"; else $W r2 bucket create playersclub-uploads; fi
 
 say "5/8 GA4 Measurement ID"
 GA=$(node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync("wrangler.jsonc","utf8")).vars.GA_MEASUREMENT_ID||"")')
