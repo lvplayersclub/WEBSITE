@@ -20,7 +20,18 @@ $RUN pnpm install --frozen-lockfile
 say "2/8 Cloudflare login"
 if ! $W whoami 2>/dev/null | grep -qi "associated with the email"; then $W login; fi
 $W whoami | sed -n '1,12p'
-ask "Is this the right Cloudflare account (client account or your own)?" || { echo "Run: pnpm exec wrangler logout, then start again."; exit 1; }
+if [[ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]]; then
+  IDS=$($W whoami 2>/dev/null | grep -Eo '[0-9a-f]{32}' | sort -u || true)
+  if [[ $(grep -c . <<<"$IDS") -gt 1 ]]; then
+    echo "Your login sees more than one Cloudflare account (table above)."
+    read -r -p "Paste the Account ID of the Players Club (client) account: " CLOUDFLARE_ACCOUNT_ID
+  else
+    CLOUDFLARE_ACCOUNT_ID="$IDS"
+  fi
+  export CLOUDFLARE_ACCOUNT_ID
+fi
+echo "Using Cloudflare account: $CLOUDFLARE_ACCOUNT_ID"
+ask "Is this the right Cloudflare account (the Players Club client account)?" || { echo "Start again and paste the right Account ID."; exit 1; }
 
 say "3/8 D1 database playersclub-content"
 DB_ID=$(node -e 'const c=JSON.parse(require("fs").readFileSync("wrangler.jsonc","utf8"));process.stdout.write(c.d1_databases[0].database_id)' 2>/dev/null || true)
