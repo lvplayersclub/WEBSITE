@@ -5741,6 +5741,177 @@
  ],
  "menuSchemaVersion": 1,
  "gamesSchemaVersion": 1,
- "calendar": [],
+ "calendar": [
+  {
+   "id": "dec-02-barona",
+   "date": "2026-12-02",
+   "start": "21:00",
+   "title": {
+    "lv": "Beer Pong",
+    "en": "Beer Pong"
+   },
+   "locationId": "barona",
+   "type": "beerpong",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-05-xl",
+   "date": "2026-12-05",
+   "start": "22:00",
+   "title": {
+    "lv": "Sieviešu rodeo turnīrs",
+    "en": "Women's rodeo bull tournament"
+   },
+   "locationId": "xl",
+   "type": "tournament",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-09-xl",
+   "date": "2026-12-09",
+   "start": "21:00",
+   "title": {
+    "lv": "Beer Pong",
+    "en": "Beer Pong"
+   },
+   "locationId": "xl",
+   "type": "beerpong",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-12-xl",
+   "date": "2026-12-12",
+   "start": "21:00",
+   "title": {
+    "lv": "Ping pong turnīrs",
+    "en": "Ping pong tournament"
+   },
+   "locationId": "xl",
+   "type": "tournament",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-16-barona",
+   "date": "2026-12-16",
+   "start": "21:00",
+   "title": {
+    "lv": "Beer Pong",
+    "en": "Beer Pong"
+   },
+   "locationId": "barona",
+   "type": "beerpong",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-19-xl",
+   "date": "2026-12-19",
+   "start": "20:00",
+   "title": {
+    "lv": "Ziemassvētku pasākums",
+    "en": "Christmas party"
+   },
+   "locationId": "xl",
+   "type": "special",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-23-barona",
+   "date": "2026-12-23",
+   "start": "21:00",
+   "title": {
+    "lv": "Beer Pong",
+    "en": "Beer Pong"
+   },
+   "locationId": "barona",
+   "type": "beerpong",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-26-xl",
+   "date": "2026-12-26",
+   "start": "22:00",
+   "title": {
+    "lv": "Vīriešu buļļa turnīrs",
+    "en": "Men's rodeo bull tournament"
+   },
+   "locationId": "xl",
+   "type": "tournament",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-30-barona",
+   "date": "2026-12-30",
+   "start": "21:00",
+   "title": {
+    "lv": "Beer Pong",
+    "en": "Beer Pong"
+   },
+   "locationId": "barona",
+   "type": "beerpong",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  },
+  {
+   "id": "dec-31-xl",
+   "date": "2026-12-31",
+   "start": "20:00",
+   "title": {
+    "lv": "Vecgada vakars",
+    "en": "New Year's Eve party"
+   },
+   "locationId": "xl",
+   "type": "special",
+   "signup": {
+    "lv": "Pieteikšanās: raksti mums ziņu",
+    "en": "To sign up, send us a message"
+   },
+   "ticker": true,
+   "published": true
+  }
+ ],
  "announcements": []
 }

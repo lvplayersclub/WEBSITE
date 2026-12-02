@@ -275,7 +275,7 @@ async def main():
         await pg.goto(B + '/', wait_until='networkidle')
         rec('Kalendārs', 'pasākumi redzami sākumlapā', await pg.locator('.pc-cal-item').count() >= 2)
         await pg.goto(B + '/aktualitates', wait_until='networkidle')
-        addc = pg.locator('.pc-addcal-btn').first
+        addc = pg.locator('.pc-cal-item', has_text='TESTS Galda futbola').locator('.pc-addcal-btn').first
         h = await addc.get_attribute('href')
         async with pg.expect_download() as di:
             await addc.click()
@@ -285,6 +285,8 @@ async def main():
         rec('Kalendārs', '.ics ar adresi un nosaukumu', 'LOCATION:' in ics and 'SUMMARY:' in ics)
         r2 = urllib.request.urlopen(B + h.replace('lang=lv', 'lang=en') if 'lang=' in h else B + h + '?lang=en').read().decode()
         rec('Kalendārs', 'EN .ics', 'TEST Table football' in r2 or 'SUMMARY:TEST' in r2)
+        mtxt = await pg.locator('main').inner_text()
+        rec('Kalendārs', 'decembra plakāta pasākumi Aktualitātēs', all(t in mtxt for t in ['Sieviešu rodeo turnīrs', 'Ziemassvētku pasākums', 'Vecgada vakars']), mtxt[:120])
         # beer pong ends after midnight
         hrefs = await pg.eval_on_selector_all('.pc-addcal-btn', 'e=>e.map(x=>x.getAttribute("href"))')
         texts = [urllib.request.urlopen(B + x).read().decode() for x in hrefs]
