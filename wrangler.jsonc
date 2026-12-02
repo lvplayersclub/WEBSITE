@@ -16,7 +16,7 @@
     {
       "binding": "DB",
       "database_name": "playersclub-content",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "19e51059-4ccd-4ad3-8c2f-23e55bc9f734",
       "migrations_dir": "drizzle"
     }
   ],
