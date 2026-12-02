@@ -301,3 +301,9 @@ button.pc-addcal-btn{font:inherit;cursor:pointer}
 .pc-mailmenu a,.pc-mailmenu button{display:block;text-align:left;padding:12px 14px;border-radius:8px;color:var(--cream);background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;min-height:44px}
 .pc-mailmenu a:hover,.pc-mailmenu button:hover,.pc-mailmenu a:focus-visible,.pc-mailmenu button:focus-visible{background:#26271f;color:var(--yellow)}
 .pc-mailmenu small{display:block;padding:6px 14px 8px;color:var(--muted)}
+/* Buttons that replaced links (2026-12-02): drop browser default button styles */
+.website button.pc-signup-btn{background:transparent;font-family:inherit;line-height:1.2;-webkit-appearance:none;appearance:none}
+.website button.pc-signup-btn:hover,.website button.pc-signup-btn[aria-expanded=true]{background:var(--yellow);color:var(--black)}
+.website button.pc-addcal-btn{border:0;font-family:inherit;line-height:1.2;-webkit-appearance:none;appearance:none}
+.website button.underlink{background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;color:var(--cream);font-family:inherit;cursor:pointer;padding:0 0 4px;-webkit-appearance:none;appearance:none}
+.website button.underlink:hover{color:var(--yellow)}
