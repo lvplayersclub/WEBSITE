@@ -33,7 +33,17 @@
    "imageAlt": {
     "lv": "Neona minigolfa laukums Players Club Barona ielā",
     "en": "Neon mini golf course at Players Club on Barona Street"
-   }
+   },
+   "gallery": [
+    {
+     "id": "players-club-minigolf-riga-2",
+     "url": "/assets/games/players-club-minigolf-riga-2.webp",
+     "caption": {
+      "lv": "Neona minigolfa trases Players Club Barona ielā",
+      "en": "Neon mini golf holes at Players Club on Barona Street"
+     }
+    }
+   ]
   },
   {
    "id": "rodeo",
@@ -230,7 +240,17 @@
    "imageAlt": {
     "lv": "Gaisa hokeja galds ar neona uzrakstu Players Club Rīgā",
     "en": "Air hockey table with a neon sign at Players Club Riga"
-   }
+   },
+   "gallery": [
+    {
+     "id": "players-club-air-hockey-riga-2",
+     "url": "/assets/games/players-club-air-hockey-riga-2.webp",
+     "caption": {
+      "lv": "Gaisa hokeja galds pie neona uzraksta \"Players gonna play\"",
+      "en": "Air hockey table by the \"Players gonna play\" neon sign"
+     }
+    }
+   ]
   },
   {
    "id": "table-tennis",
@@ -834,7 +854,17 @@
    "imageAlt": {
     "lv": "Apaļā novusa galds ar kijiem Players Club Rīgā",
     "en": "Round novuss board with cues at Players Club Riga"
-   }
+   },
+   "gallery": [
+    {
+     "id": "players-club-round-novuss-riga-2",
+     "url": "/assets/games/players-club-round-novuss-riga-2.webp",
+     "caption": {
+      "lv": "Apaļā novusa galds ar diviem kijiem Players Club Rīgā",
+      "en": "Round novuss board with two cues at Players Club Riga"
+     }
+    }
+   ]
   },
   {
    "id": "novuss",
@@ -924,11 +954,25 @@
     "en": "Play foosball one-on-one or two-on-two at both Players Club venues in Riga. Rules, tips and one entry ticket that covers every game."
    },
    "category": "galda",
-   "image": "",
+   "image": "/assets/games/players-club-table-football-riga-1.webp",
    "published": true,
    "locationIds": [
     "xl",
     "barona"
+   ],
+   "imageAlt": {
+    "lv": "Galda futbola galds ar oranžiem un ziliem spēlētājiem Players Club Rīgā",
+    "en": "Table football (foosball) table with orange and blue players at Players Club Riga"
+   },
+   "gallery": [
+    {
+     "id": "players-club-table-football-riga-2",
+     "url": "/assets/games/players-club-table-football-riga-2.webp",
+     "caption": {
+      "lv": "Galda futbols pie neona kāpnēm Players Club Rīgā",
+      "en": "Table football by the neon-lit stairs at Players Club Riga"
+     }
+    }
    ]
   },
   {
@@ -956,10 +1000,32 @@
     "en": "Billiards played with your feet. Try football pool at Players Club XL in Old Riga. 2 to 4 players, great for birthdays and team events."
    },
    "category": "galda",
-   "image": "",
+   "image": "/assets/games/players-club-football-pool-riga-1.webp",
    "published": true,
    "locationIds": [
     "xl"
+   ],
+   "imageAlt": {
+    "lv": "Futbola biljarda laukums ar sakārtotām bumbām Players Club XL Vecrīgā",
+    "en": "Football pool pitch with racked balls at Players Club XL in Riga Old Town"
+   },
+   "gallery": [
+    {
+     "id": "players-club-football-pool-riga-2",
+     "url": "/assets/games/players-club-football-pool-riga-2.webp",
+     "caption": {
+      "lv": "Futbola biljards no augšas - bumbu trijstūris un sitiena bumba",
+      "en": "Football pool from above - racked balls and the cue ball"
+     }
+    },
+    {
+     "id": "players-club-football-pool-riga-3",
+     "url": "/assets/games/players-club-football-pool-riga-3.webp",
+     "caption": {
+      "lv": "Futbola biljards zem Players Club neona zīmes Vecrīgā",
+      "en": "Football pool under the Players Club neon sign in Riga Old Town"
+     }
+    }
    ]
   },
   {
