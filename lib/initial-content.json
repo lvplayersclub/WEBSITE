@@ -5819,8 +5819,8 @@
    "locationId": "barona",
    "type": "beerpong",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5836,8 +5836,8 @@
    "locationId": "xl",
    "type": "tournament",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5853,8 +5853,8 @@
    "locationId": "xl",
    "type": "beerpong",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5870,8 +5870,8 @@
    "locationId": "xl",
    "type": "tournament",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5887,8 +5887,8 @@
    "locationId": "barona",
    "type": "beerpong",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5904,8 +5904,8 @@
    "locationId": "xl",
    "type": "special",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5921,8 +5921,8 @@
    "locationId": "barona",
    "type": "beerpong",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5938,8 +5938,8 @@
    "locationId": "xl",
    "type": "tournament",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5955,8 +5955,8 @@
    "locationId": "barona",
    "type": "beerpong",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true
@@ -5972,8 +5972,8 @@
    "locationId": "xl",
    "type": "special",
    "signup": {
-    "lv": "Pieteikšanās: raksti mums ziņu",
-    "en": "To sign up, send us a message"
+    "lv": "Pieteikšanās: spied \"Pieteikties\"",
+    "en": "To sign up, press \"Sign up\""
    },
    "ticker": true,
    "published": true

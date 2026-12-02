@@ -140,8 +140,8 @@ async def main():
         if await msg.count(): await msg.fill('Korporatīvais vakars')
         await f.locator('button[type=submit]').click(); await pg.wait_for_timeout(600)
         body = await pg.inner_text('main') if await pg.locator('main').count() else await pg.inner_text('body')
-        rec('Pasākumu forma', 'iesniegšana atver e-pastu un parāda apstiprinājumu', re.search(r'sagatavot|e-pasta programm|atvērt|Nokopēt', body, re.I) is not None, nav_to[:1])
-        rec('Pasākumu forma', '"Nokopēt e-pastu" rezerves poga', await pg.locator('button:has-text("Nokopēt e-pastu")').count() >= 1)
+        rec('Pasākumu forma', 'bez atslēgas: redzams "Atvērt Gmail / e-pasta lietotni / Kopēt ziņu"', await pg.locator('.inquiry-manual').count() == 1 and await pg.locator('.inquiry-manual a[href^="https://mail.google.com/"]').count() == 1, body[:80])
+        rec('Pasākumu forma', '"Kopēt ziņu" rezerves poga', await pg.locator('.inquiry-manual button:has-text("Kopēt ziņu")').count() == 1)
 
         # ---------- FAQ ----------
         await pg.goto(B + '/faq', wait_until='networkidle')
@@ -193,7 +193,7 @@ async def main():
         inside = all(b[2] <= 390 for b in boxes)
         rec('Pasākumu forma', '390px: lauki nepārklājas un nav ārpus ekrāna', not overlap and inside, overlap)
         btxt = await ph.inner_text('form.inquiry-form button[type=submit]')
-        rec('Pasākumu forma', 'poga "Sūtīt e-pastu"', 'Sūtīt e-pastu' in btxt, btxt)
+        rec('Pasākumu forma', 'poga "Nosūtīt pieteikumu"', 'Nosūtīt pieteikumu' in btxt, btxt)
         await ph.close()
 
         # ---------- Price buttons + location labels (option 2) ----------
@@ -255,7 +255,7 @@ async def main():
         plain = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-info a', 'e=>e.length')
         rec('Josla', 'paziņojumam bez saites nav pogas', plain == 0)
         sl = await pg.eval_on_selector_all('section.pc-alertbar ul:not(.pc-alertbar-copy) li.is-event a', 'e=>e.map(x=>x.getAttribute("href"))')
-        rec('Josla', 'kalendāra pasākums ar "Pieteikties" (e-pasts)', sl and sl[0].startswith('mailto:lvplayersclub@gmail.com'), sl[:1])
+        rec('Josla', 'kalendāra pasākums ar "Pieteikties" (uz pieteikšanās formu)', sl and '#pieteikties-' in sl[0], sl[:1])
         await pg.mouse.move(5, 5)
         anim = await pg.eval_on_selector('.pc-alertbar-track', 'e=>getComputedStyle(e).animationName+" "+getComputedStyle(e).animationPlayState')
         btns = await pg.locator('.pc-alertbar-pause, .video-control').count()
@@ -275,7 +275,9 @@ async def main():
         await pg.goto(B + '/', wait_until='networkidle')
         rec('Kalendārs', 'pasākumi redzami sākumlapā', await pg.locator('.pc-cal-item').count() >= 2)
         await pg.goto(B + '/aktualitates', wait_until='networkidle')
-        addc = pg.locator('.pc-cal-item', has_text='TESTS Galda futbola').locator('.pc-addcal-btn').first
+        tcal = pg.locator('.pc-cal-item', has_text='TESTS Galda futbola')
+        await tcal.locator('.pc-addcal-btn').first.click(); await pg.wait_for_timeout(200)
+        addc = tcal.locator('.pc-addcal-menu a', has_text='Apple').first
         h = await addc.get_attribute('href')
         async with pg.expect_download() as di:
             await addc.click()
@@ -288,12 +290,15 @@ async def main():
         mtxt = await pg.locator('main').inner_text()
         rec('Kalendārs', 'decembra plakāta pasākumi Aktualitātēs', all(t in mtxt for t in ['Sieviešu rodeo turnīrs', 'Ziemassvētku pasākums', 'Vecgada vakars']), mtxt[:120])
         # beer pong ends after midnight
-        hrefs = await pg.eval_on_selector_all('.pc-addcal-btn', 'e=>e.map(x=>x.getAttribute("href"))')
+        hrefs = await pg.eval_on_selector_all('.pc-cal-item', 'e=>e.map(x=>"/api/calendar/"+encodeURIComponent((x.querySelector(".pc-signup-btn")||{}).getAttribute?.("aria-controls")?.replace("signup-","")||"")+"?lang=lv").filter(h=>!h.includes("calendar/?"))')
         texts = [urllib.request.urlopen(B + x).read().decode() for x in hrefs]
         bp = [t for t in texts if 'Beer pong' in t]
         rec('Kalendārs', 'pēc pusnakts beigas pareizas (22:00-02:00)', bp and 'DTSTART:20261219T200000Z' in bp[0] and 'DTEND:20261220T000000Z' in bp[0], re.findall(r'DT(?:START|END)[^\r\n]*', bp[0]) if bp else '')
-        sign = await pg.eval_on_selector_all('.pc-signup-btn', 'e=>e.map(x=>x.getAttribute("href"))')
-        rec('Kalendārs', '"Pieteikties" atver e-pastu ar sagatavotu tēmu', sign and all(s.startswith('mailto:lvplayersclub@gmail.com?subject=') for s in sign), sign[:1])
+        await pg.locator('.pc-cal-item button.pc-signup-btn').first.click(); await pg.wait_for_timeout(200)
+        rec('Kalendārs', '"Pieteikties" atver pieteikšanās formu', await pg.locator('form.pc-cal-signup').count() == 1)
+        await pg.locator('.pc-cal-item button.pc-addcal-btn').first.click(); await pg.wait_for_timeout(200)
+        cl = await pg.eval_on_selector_all('.pc-addcal-menu a', 'e=>e.map(x=>x.getAttribute("href"))')
+        rec('Kalendārs', '"Pievienot kalendāram": Google, Apple (.ics), Outlook', len(cl) == 3 and cl[0].startswith('https://calendar.google.com/') and cl[1].startswith('/api/calendar/') and 'outlook.live.com' in cl[2], cl[:1])
         # venue filter
         fb = pg.locator('.pc-cal button, .pc-cal-filter button')
         if await fb.count() > 1:

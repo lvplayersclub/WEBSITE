@@ -94,3 +94,10 @@ Publiskās HTML lapas Cloudflare kešo `HTML_CACHE_SECONDS` sekundes (noklusēju
 - Otrais telefons +371 22089588 - kurai lokācijai?
 - XL nosaukums "Players Club XL Vecrīgā" - apstiprināt.
 - Vecais blog raksts `/forsakas-izklaides-vietas-riga-sobrid/` jaunajā lapā nav (pāradresēts uz sākumu); blogs ir nākamais posms.
+
+## Enquiry form and event sign-up (2026-12-02)
+- The event enquiry form and the calendar "Pieteikties" form send straight to lvplayersclub@gmail.com through Web3Forms (free, 250 a month) once the Worker has the secret `WEB3FORMS_KEY`.
+- Get the key: on https://web3forms.com enter lvplayersclub@gmail.com and create an access key; it arrives in that inbox. Then Cloudflare > Workers & Pages > playersclub-website > Settings > Variables and secrets > Add > type Secret, name `WEB3FORMS_KEY`, value = the key (or `pnpm exec wrangler secret put WEB3FORMS_KEY`). No code change or redeploy needed.
+- Without the key (or if sending fails) visitors see a clear fallback: Open Gmail, Open email app, Copy message.
+- "Pievienot kalendāram" offers Google Calendar, Apple / iPhone (.ics) and Outlook.
+- On computers, email links offer: Write with Gmail, Open email app, Copy address (Chrome without a mail app otherwise does nothing).

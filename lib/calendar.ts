@@ -18,3 +18,13 @@ const LV_MONTHS=['janvārī','februārī','martā','aprīlī','maijā','jūnijā
 const EN_MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 /** "12. decembrī" / "12 December" */
 export function dayMonth(date:string,lang:'lv'|'en'){const [,m,d]=date.split('-').map(Number);return lang==='lv'?`${d}. ${LV_MONTHS[m-1]}`:`${d} ${EN_MONTHS[m-1]}`}
+
+/** One-click "add to calendar" links. Google + Outlook open the visitor's web calendar with the event filled in; Apple/other use the .ics file. */
+export function calendarLinks(i:CalendarItem,lang:'lv'|'en',location:{name:string;address:string}|undefined,url:string){
+ const title=i.title[lang]||i.title.lv;const [ed,et]=endOf(i);const loc=location?`${location.name}, ${location.address}`:'';
+ const details=[i.description?.[lang],i.signup?.[lang],url].filter(Boolean).join('\n\n');
+ const g=(d:string,t:string)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00';
+ const google='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:title,dates:`${g(i.date,i.start)}/${g(ed,et)}`,ctz:'Europe/Riga',details,location:loc}).toString();
+ const outlook='https://outlook.live.com/calendar/0/deeplink/compose?'+new URLSearchParams({path:'/calendar/action/compose',rru:'addevent',subject:title,startdt:rigaIso(i.date,i.start),enddt:rigaIso(ed,et),location:loc,body:details}).toString();
+ return {google,outlook};
+}
