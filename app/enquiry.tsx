@@ -57,13 +57,13 @@ export function EnquiryManual({lang,mail}:{lang:Lang;mail:Mail}){
 
 export function EnquiryDone({lang,onAgain,text}:{lang:Lang;onAgain:()=>void;text?:string}){
  const lv=lang==='lv';
- return <div className="inquiry-done" role="status" aria-live="polite"><p>{text||(lv?'Paldies! Pieteikums nosūtīts. Atbildēsim uz tavu e-pastu.':'Thank you! Your enquiry has been sent. We will reply to your email.')}</p><button type="button" className="underlink" onClick={onAgain}>{lv?'Nosūtīt vēl vienu':'Send another one'}</button></div>;
+ return <div className="inquiry-done" role="status" aria-live="polite"><p>{text||(lv?'Paldies! Pieteikums nosūtīts. Atbildēsim uz tavu e‑pastu.':'Thank you! Your enquiry has been sent. We will reply to your email.')}</p><button type="button" className="underlink" onClick={onAgain}>{lv?'Nosūtīt vēl vienu':'Send another one'}</button></div>;
 }
 
 /** Inline sign-up form for one calendar event. */
 export function EventSignup({lang,title,date,start,venue,onClose}:{lang:Lang;title:string;date:string;start:string;venue?:string;onClose:()=>void}){
  const lv=lang==='lv';const e=useEnquiry(lang);const dmy=date.split('-').reverse().join('.');
- if(e.state==='sent')return <div className="pc-cal-signup"><EnquiryDone lang={lang} onAgain={onClose} text={lv?`Paldies! Tavs pieteikums uz "${title}" nosūtīts. Atbildēsim uz tavu e-pastu.`:`Thank you! Your sign-up for "${title}" has been sent. We will reply to your email.`}/></div>;
+ if(e.state==='sent')return <div className="pc-cal-signup"><EnquiryDone lang={lang} onAgain={onClose} text={lv?`Paldies! Tavs pieteikums uz "${title}" nosūtīts. Atbildēsim uz tavu e‑pastu.`:`Thank you! Your sign-up for "${title}" has been sent. We will reply to your email.`}/></div>;
  return <form className="pc-cal-signup inquiry-form" onSubmit={ev=>{ev.preventDefault();const f=new FormData(ev.currentTarget);if(f.get('botcheck'))return;const g=(k:string)=>String(f.get(k)||'').trim();
    e.send({subject:`${lv?'Pieteikšanās':'Sign-up'}: ${title} (${dmy} ${start})`,replyTo:g('email'),fields:[[lv?'Pasākums':'Event',`${title}, ${dmy} ${start}${venue?', '+venue:''}`],[lv?'Vārds':'Name',g('name')],[lv?'E-pasts':'Email',g('email')],[lv?'Tālrunis':'Phone',g('phone')],[lv?'Cilvēku skaits':'People',g('people')],[lv?'Komentārs':'Comment',g('message')]]})}}>
   <p className="pc-cal-signup-title">{lv?`Pieteikties: ${title}, ${dmy}`:`Sign up: ${title}, ${dmy}`}</p>
