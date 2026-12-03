@@ -9,14 +9,14 @@ export const founders:{name:string;lv:string[];en:string[]}[]=[{"name": "Roberts
 export const aboutArticle={url:'https://www.tvnet.lv/8214033/bez-pieredzes-bet-ar-grandiozam-ambicijam-players-club',lv:{lead:'Vairāk par Robertu un Kristapu un to, ',link:'kā radās Players Club',tail:'.'},en:{lead:'More about Roberts and Kristaps and ',link:'how Players Club started',tail:'.'}};
 
 /** FAQ page - 11 questions (FAQPage schema is built from this list). */
-export const faqItems:{q:Pair;a:Pair}[]=[{"q": {"lv": "No cik gadiem ir atļauts ienākt?", "en": "From what age is entry allowed?"}, "a": {"lv": "Pie mums ieeja ir no 14 gadiem katru dienu. Piektdienu un sestdienu vakaros no 18:00 ieeja tikai no 18 gadiem. Paņem līdzi personu apliecinošu dokumentu.", "en": "Entry is from age 14 every day. On Friday and Saturday evenings from 18:00, entry is 18+ only. Please bring your ID."}}, {"q": {"lv": "Kāds ir laika ierobežojums?", "en": "Is there a time limit?"}, "a": {"lv": "Samaksājot ieejas maksu, vari spēlēt visas klubā pieejamās spēles bez laika ierobežojuma līdz slēgšanai.", "en": "No. Your admission ticket lets you play every game at the club with no time limit until closing."}}, {"q": {"lv": "Vai ir nepieciešama iepriekšēja rezervācija?", "en": "Do I need to book in advance?"}, "a": {"lv": "Iepriekšēja rezervācija nav nepieciešama. Lielākai kompānijai var rezervēt VIP istabu Players Club XL Jēkaba ielā: mazā VIP istaba 150 €, lielā 170 €. No šīs summas 100 € var iztērēt bārā dzērieniem.", "en": "No booking is needed. For a larger group you can book a VIP room at Players Club XL on Jēkaba iela: the small VIP room is €150 and the large one €170. €100 of that can be spent at the bar on drinks."}}, {"q": {"lv": "Kur atrodamies?", "en": "Where are you located?"}, "a": {"lv": "Players Club Barona ielā: Krišjāņa Barona iela 31, Rīga. Players Club XL Vecrīgā: Jēkaba iela 3/5, Rīga.", "en": "Players Club on Barona Street: Krišjāņa Barona iela 31, Riga. Players Club XL in Old Riga: Jēkaba iela 3/5, Riga."}}, {"q": {"lv": "Ar ko atšķiras abas lokācijas?", "en": "How are the two locations different?"}, "a": {"lv": "Barona ielā ir kompaktāks klubs ar neona minigolfu. Players Club XL Vecrīgā ir lielāks, ar rodeo bulli un privāto bāru 3. stāvā.", "en": "Barona Street is a smaller club with neon mini golf. Players Club XL in Old Riga is bigger, with a rodeo bull and a private third-floor bar."}}, {"q": {"lv": "Kad darbojas rodeo bullis?", "en": "When can I ride the rodeo bull?"}, "a": {"lv": "Piektdienās un sestdienās, sākot no 14.00, ik pēc divām stundām. Rodeo bullis pieejams tikai Players Club XL un ir iekļauts ieejas biļetē.", "en": "On Fridays and Saturdays from 14:00, every two hours. The rodeo bull is available at Players Club XL only and is included in admission."}}, {"q": {"lv": "Vai drīkst nākt ar savu ēdienu?", "en": "Can I bring my own food?"}, "a": {"lv": "Nē, jo pie mums var pasūtīt picas un uzkodas. Dzimšanas dienā drīkst atnest savu kūku.", "en": "No, because you can order pizzas and snacks at the club. You may bring a cake for your birthday."}}, {"q": {"lv": "Vai drīkst nākt ar mājdzīvniekiem?", "en": "Can I bring my pet?"}, "a": {"lv": "Jā, ja mājdzīvnieks ir labi audzināts un samērā mazs. Ņem vērā, ka mūzika ir ļoti skaļa un cilvēku var būt daudz.", "en": "Yes, if your pet is well-behaved and fairly small. Keep in mind that the music is very loud and it can get busy."}}, {"q": {"lv": "Vai ir mašīnas stāvvietas?", "en": "Is there parking?"}, "a": {"lv": "Mašīnu var novietot netālu no Players Club, bet tās ir maksas stāvvietas, izņemot svētdienas.", "en": "You can park near Players Club, but the spaces are paid, except on Sundays."}}, {"q": {"lv": "Vai var norēķināties ar karti?", "en": "Can I pay by card?"}, "a": {"lv": "Jā, uz vietas var norēķināties ar bankas karti. Biļetes var iegādāties arī tiešsaistē pie izvēlētās lokācijas.", "en": "Yes, bank cards are accepted at the club. You can also buy tickets online for your chosen location."}}, {"q": {"lv": "Vai ir pieejamas dāvanu kartes?", "en": "Do you sell gift cards?"}, "a": {"lv": "Jā, dāvanu kartes var iegādāties pie mums uz vietas, un summu vari izvēlēties pats.", "en": "Yes, you can buy gift cards at the club and choose the amount yourself."}}];
+export const faqItems:{q:Pair;a:Pair}[]=[{"q": {"lv": "No cik gadiem ir atļauts ienākt?", "en": "From what age is entry allowed?"}, "a": {"lv": "Pie mums ieeja ir no 14 gadiem, bet svētdienās no 10 gadiem. Piektdienu un sestdienu vakaros no 18:00 ieeja tikai no 18 gadiem. Paņem līdzi personu apliecinošu dokumentu.", "en": "Entry is from age 14, and from age 10 on Sundays. On Friday and Saturday evenings from 18:00, entry is 18+ only. Please bring your ID."}}, {"q": {"lv": "Kāds ir laika ierobežojums?", "en": "Is there a time limit?"}, "a": {"lv": "Samaksājot ieejas maksu, vari spēlēt visas klubā pieejamās spēles bez laika ierobežojuma līdz slēgšanai.", "en": "No. Your admission ticket lets you play every game at the club with no time limit until closing."}}, {"q": {"lv": "Vai ir nepieciešama iepriekšēja rezervācija?", "en": "Do I need to book in advance?"}, "a": {"lv": "Iepriekšēja rezervācija nav nepieciešama. Lielākai kompānijai var rezervēt VIP istabu Players Club XL Jēkaba ielā: mazā VIP istaba 150 €, lielā 170 €. No šīs summas 100 € var iztērēt bārā dzērieniem.", "en": "No booking is needed. For a larger group you can book a VIP room at Players Club XL on Jēkaba iela: the small VIP room is €150 and the large one €170. €100 of that can be spent at the bar on drinks."}}, {"q": {"lv": "Kur atrodamies?", "en": "Where are you located?"}, "a": {"lv": "Players Club Barona ielā: Krišjāņa Barona iela 31, Rīga. Players Club XL Vecrīgā: Jēkaba iela 3/5, Rīga.", "en": "Players Club on Barona Street: Krišjāņa Barona iela 31, Riga. Players Club XL in Old Riga: Jēkaba iela 3/5, Riga."}}, {"q": {"lv": "Ar ko atšķiras abas lokācijas?", "en": "How are the two locations different?"}, "a": {"lv": "Barona ielā ir kompaktāks klubs ar neona minigolfu. Players Club XL Vecrīgā ir lielāks, ar rodeo bulli, vairākiem bāriem un 3. stāva bāru, ko var īrēt privātiem pasākumiem.", "en": "Barona Street is a smaller club with neon mini golf. Players Club XL in Old Riga is bigger, with a rodeo bull, several bars and a third-floor bar you can hire for private events."}}, {"q": {"lv": "Kad darbojas rodeo bullis?", "en": "When can I ride the rodeo bull?"}, "a": {"lv": "Rodeo bullis darbojas katru dienu. Tas ir pieejams tikai Players Club XL Vecrīgā un ir iekļauts ieejas biļetē.", "en": "Every day. The rodeo bull is available at Players Club XL in Old Riga only and is included in admission."}}, {"q": {"lv": "Vai drīkst nākt ar savu ēdienu?", "en": "Can I bring my own food?"}, "a": {"lv": "Nē, jo pie mums var pasūtīt picas un uzkodas. Dzimšanas dienā drīkst atnest savu kūku.", "en": "No, because you can order pizzas and snacks at the club. You may bring a cake for your birthday."}}, {"q": {"lv": "Vai drīkst nākt ar mājdzīvniekiem?", "en": "Can I bring my pet?"}, "a": {"lv": "Jā, ja mājdzīvnieks ir labi audzināts un samērā mazs. Ņem vērā, ka mūzika ir ļoti skaļa un cilvēku var būt daudz.", "en": "Yes, if your pet is well-behaved and fairly small. Keep in mind that the music is very loud and it can get busy."}}, {"q": {"lv": "Vai ir auto stāvvieta?", "en": "Is there parking?"}, "a": {"lv": "Auto var novietot netālu no Players Club maksas stāvvietās. Svētdienās tās ir bez maksas.", "en": "You can park near Players Club, but the spaces are paid, except on Sundays."}}, {"q": {"lv": "Vai var norēķināties ar karti?", "en": "Can I pay by card?"}, "a": {"lv": "Jā, uz vietas var norēķināties ar bankas karti. Biļetes var iegādāties arī tiešsaistē pie izvēlētās lokācijas.", "en": "Yes, bank cards are accepted at the club. You can also buy tickets online for your chosen location."}}, {"q": {"lv": "Vai ir pieejamas dāvanu kartes?", "en": "Do you sell gift cards?"}, "a": {"lv": "Jā, dāvanu kartes var iegādāties pie mums uz vietas, un summu vari izvēlēties pats.", "en": "Yes, you can buy gift cards at the club and choose the amount yourself."}}];
 
 export const contactIntro={lv:{eyebrow:'MĒS ESAM TEPAT.',sub:'Zvani, raksti vai nāc ciemos. Rezervācija parastam apmeklējumam nav vajadzīga.'},en:{eyebrow:'WE ARE RIGHT HERE.',sub:'Call, write or just drop by. No booking is needed for a regular visit.'}};
 export const BANK='Citadele: LV66PARX0032902040002';
 
 /** Intros for the 4 game category hubs (stop-slop applied). */
 export const categoryIntro:Record<string,Pair>={
-galda:{lv:`Galda spēles ir Players Club pamats. Pie mums vari uzspēlēt biljardu, klasisko un apaļo novusu, galda futbolu, galda hokeju, gaisa hokeju un galda tenisu. Vecrīgā tev vēl gaida futbola biljards un minigolfa biljards, kur galda spēle satiek kāju vai golfa nūju.
+galda:{lv:`Galda spēles ir Players Club pamats. Pie mums vari uzspēlēt biljardu, klasisko un apaļo novusu, galda futbolu, galda hokeju, gaisa hokeju un galda tenisu. Vecrīgā tevi vēl gaida futbola biljards un minigolfa biljards, kur galda spēle satiek kāju vai golfa nūju.
 
 Šīs spēles der jebkurai kompānijai. Divi cilvēki var aizvadīt ātru dueli pie gaisa hokeja, četri sadalās pāros pie galda futbola vai novusa, un pārējie gaida savu kārtu ar dzērienu rokā. Noteikumus zina gandrīz visi, tāpēc iesācējs var spēlēt pret pieredzējušu draugu, un spēle tik un tā paliek interesanta.
 
@@ -28,19 +28,19 @@ These games suit any group. Two of you can settle a quick duel at air hockey, fo
 One entry ticket covers every game at the venue with no time limit. Each card shows where you'll find the game: Barona Street, Old Riga or both.`},
 sporta:{lv:`Ja gribi kustēties, sāc ar šīm spēlēm. Barona ielā tevi gaida neona minigolfs telpās, kur vienā spēlē piedalās līdz astoņiem cilvēkiem. Vecrīgā vari pārbaudīt līdzsvaru uz mehāniskā rodeo buļļa, mest pa hokeja vārtiem un spēlēt minigolfa Four in a Row.
 
-Šautriņas, basketbola Four in a Row un sēžamais futbols ir abos klubos. Tās prasa trāpīgumu un ātras reakcijas, un rezultāts mainās ar katru metienu. Ja kompānijā kāds saka, ka ir labākais, šeit to var pārbaudīt dažās minūtēs.
+Šautriņas, basketbola Four in a Row un sēžamais futbols ir abos klubos. Tām vajag precīzu roku un ātru reakciju, un rezultāts mainās ar katru metienu. Ja kompānijā kāds saka, ka ir labākais, šeit to var pārbaudīt dažās minūtēs.
 
-Rodeo bullis darbojas piektdienās un sestdienās no 14:00 ik pēc divām stundām. Visām spēlēm pietiek ar vienu ieejas biļeti, un spēlēt vari bez laika ierobežojuma.`,
+Rodeo bullis Players Club XL darbojas katru dienu. Visām spēlēm pietiek ar vienu ieejas biļeti, un spēlēt vari bez laika ierobežojuma.`,
 en:`Want to move? Start with these games. On Barona Street you'll find indoor neon mini golf, where up to eight people play one round together. In Old Riga you can test your balance on the mechanical rodeo bull, shoot at the hockey goal and play Minigolf Four in a Row.
 
 Darts, Basketball Four in a Row and sit-down soccer are at both venues. They take aim and quick reactions, and the score swings with every throw. If someone in your group claims to be the best, you can check it here in a few minutes.
 
-The rodeo bull runs on Fridays and Saturdays from 14:00, every two hours. One entry ticket covers every game, and you can play with no time limit.`},
+The rodeo bull at Players Club XL runs every day. One entry ticket covers every game, and you can play with no time limit.`},
 arkades:{lv:`Šajā sadaļā ir spēles ar ekrāniem, stūrēm un pogām. Uz liela ekrāna vari spēlēt PlayStation 5 vai Xbox, sēsties auto simulatorā un uzstādīt ātrāko apļa laiku vai izmēģināt klasiskās un modernās arkādes spēles.
 
 Let's Goal mašīna ir futbola duelis diviem, kur tu vienlaikus uzbrūc un sargā vārtus. MMA mašīna pārbauda reakciju: trāpi zaļajām gaismiņām, izvairies no sarkanajām un pārspēj drauga rekordu. Abas der kā iesildīšanās, kamēr kompānija ierodas.
 
-Visas šīs spēles ir abos klubos, Barona ielā un Vecrīgā. Ieejas biļete sedz visu, tāpēc vari spēlēt tik raundus, cik gribi.`,
+Visas šīs spēles ir abos klubos, Barona ielā un Vecrīgā. Ieejas biļete sedz visu, tāpēc vari spēlēt tik raundu, cik gribi.`,
 en:`This section covers the games with screens, wheels and buttons. Play PlayStation 5 or Xbox on a big screen, take a seat in the racing simulator and set the fastest lap, or try the retro and modern arcade machines.
 
 The Let's Goal machine is a football duel for two, where you attack and defend at the same time. The MMA machine tests your reflexes: hit the green lights, dodge the red ones and beat your friend's score. Both work well as a warm-up while the rest of your group arrives.
@@ -48,12 +48,12 @@ The Let's Goal machine is a football duel for two, where you attack and defend a
 You'll find all of these games at both venues, Barona Street and Old Riga. Your entry ticket covers everything, so play as many rounds as you like.`},
 prata:{lv:`Ne katrai spēlei vajag ātras rokas. Prāta spēles ir mierīgāks raunds starp aktīvajām spēlēm, kad gribi apsēsties, iedzert un padomāt par nākamo gājienu.
 
-Players Club XL Vecrīgā vari izspēlēt šaha partiju bez šaha kluba klusuma un uzspēlēt kuģīšus uz īsta spēles galda, nevis uz rūtiņu lapas. Barona ielā tevi gaida ričū-račū, galda spēle, ko daudzi iemācījās pie ģimenes galda un kas ar draugiem joprojām izraisa strīdus.
+Players Club XL Vecrīgā vari izspēlēt šaha partiju bez šaha kluba klusuma un uzspēlēt kuģīšus uz īsta spēles galda, nevis uz rūtiņu lapas. Barona ielā tevi gaida riču-raču, galda spēle, ko daudzi iemācījās pie ģimenes galda un kas ar draugiem joprojām izraisa strīdus.
 
 Šīs spēles der pāriem, kolēģiem un draugiem, kuri grib sarunāties spēles laikā. Ieejas biļete sedz arī tās, un spēlēt vari bez laika ierobežojuma.`,
 en:`Not every game needs fast hands. Board games give you a calmer round between the active ones, when you want to sit down, have a drink and think about your next move.
 
-At Players Club XL in Old Riga you can play chess without the silence of a chess club and play Battleships on a real game board instead of squared paper. On Barona Street you'll find Ludo, known in Latvia as Ričū-Račū, the board game many of us learned at the family table and still argue over with friends.
+At Players Club XL in Old Riga you can play chess without the silence of a chess club and play Battleships on a real game board instead of squared paper. On Barona Street you'll find Ludo, known in Latvia as Riču-raču, the board game many of us learned at the family table and still argue over with friends.
 
 These games suit couples, colleagues and friends who want to talk while they play. Your entry ticket covers them too, with no time limit.`}
 };
@@ -61,7 +61,7 @@ These games suit couples, colleagues and friends who want to talk while they pla
 export const gamesHubIntro:Pair={lv:'Players Club ir 25 spēles: galda spēles, sporta un aktīvās spēles, arkādes, konsoles un prāta spēles. Daļa spēļu ir abos klubos, daļa tikai vienā, tāpēc pie katras spēles redzams, kur to atrast. Viena biļete ļauj spēlēt visas kluba spēles bez laika ierobežojuma.',en:'Players Club has 25 games: table games, sports and active games, arcade, consoles and board games. Some games are at both venues and some at only one, so every card shows where to find it. One ticket lets you play every game at the venue with no time limit.'};
 export const gamesHubMore:Pair={lv:`## Spēles Barona ielā
 
-Krišjāņa Barona ielā 31 ir 17 spēles, tostarp neona minigolfs un ričū-račū, kas pieejami tikai šeit.
+Krišjāņa Barona ielā 31 ir 17 spēles, tostarp neona minigolfs un riču-raču, kas pieejami tikai šeit.
 
 ## Spēles Vecrīgā (Players Club XL)
 
@@ -69,9 +69,9 @@ Jēkaba ielā 3/5 ir 23 spēles. Tikai šeit atradīsi mehānisko rodeo bulli, f
 
 ## Kā darbojas biļete
 
-Nopērc biļeti tiešsaistē vai uz vietas un spēlē, cik ilgi vēlies. Rezervācija nav vajadzīga. Ieeja no 14 gadu vecuma, piektdienās un sestdienās no 18:00 - no 18 gadiem.`,en:`## Games on Barona Street
+Nopērc biļeti tiešsaistē vai uz vietas un spēlē, cik ilgi vēlies. Rezervācija nav vajadzīga. Ieeja no 14 gadu vecuma, svētdienās no 10 gadu vecuma. Piektdienās un sestdienās no 18:00 ieeja tikai no 18 gadiem.`,en:`## Games on Barona Street
 
-Krišjāņa Barona iela 31 has 17 games, including neon mini golf and Ludo (Ričū-Račū), which you'll only find here.
+Krišjāņa Barona iela 31 has 17 games, including neon mini golf and Ludo (Riču-raču), which you'll only find here.
 
 ## Games in Old Riga (Players Club XL)
 
@@ -79,7 +79,7 @@ Jēkaba iela 3/5 has 23 games. Only here: the mechanical rodeo bull, football po
 
 ## How the ticket works
 
-Buy a ticket online or at the door and play as long as you like. No booking needed. Entry from age 14; on Fridays and Saturdays from 18:00, 18+ only.`};
+Buy a ticket online or at the door and play as long as you like. No booking needed. Entry from age 14, and from age 10 on Sundays. On Fridays and Saturdays from 18:00, 18+ only.`};
 
 /** Privacy policy - DRAFT for the client / lawyer to confirm before launch (stop-slop applied). */
 export const privacyText:Pair={
@@ -91,7 +91,7 @@ SIA "RLKIVD", reģ. nr. LV40203518919, juridiskā adrese: Druvienas iela 18-20, 
 
 ## Kādus datus mēs apstrādājam
 
-- Saziņas dati: vārds, e-pasts, tālrunis un ziņas saturs, ja tu mums raksti, zvani vai izmanto pasākuma pieprasījuma vai pieteikšanās pogu. Vietnes formas atver tavu e-pasta lietotni, un mēs saņemam tikai to, ko tu nosūti.
+- Saziņas dati: vārds, e-pasts, tālrunis un ziņas saturs, ja tu mums raksti, zvani vai izmanto pasākuma pieprasījuma vai pieteikšanās pogu. Vietnes formas nosūta tavu ziņu uz mūsu e-pastu ar pakalpojuma Web3Forms starpniecību. Mēs saņemam tikai to, ko tu ieraksti formā.
 - Pasākumu un VIP telpu rezervāciju dati: datums, cilvēku skaits, kontaktpersona un maksājuma informācija rēķinam.
 - Vietnes lietošanas dati: ja tu piekrīti analītikas sīkdatnēm, Google Analytics 4 apkopo informāciju par apmeklētajām lapām, ierīci un aptuveno atrašanās vietu.
 - Biļešu pirkumi: biļetes pārdod shop.aula.lv. Šos datus apstrādā biļešu tirgotājs saskaņā ar savu privātuma politiku.
@@ -118,7 +118,7 @@ Savu izvēli vari mainīt jebkurā brīdī ar saiti "Sīkdatņu iestatījumi" la
 
 ## Kam nododam datus
 
-Datus redz tikai Players Club komanda. Mēs izmantojam šādus pakalpojumu sniedzējus: Google (e-pasts, Analytics, Maps), Cloudflare (vietnes mitināšana) un grāmatvedības pakalpojumu sniedzēju. Daži no tiem var apstrādāt datus ārpus ES, izmantojot ES standarta līguma klauzulas vai ES-ASV datu privātuma regulējumu.
+Datus redz tikai Players Club komanda. Mēs izmantojam šādus pakalpojumu sniedzējus: Google (e-pasts, Analytics, Maps), Cloudflare (vietnes mitināšana), Web3Forms (formu nosūtīšana) un grāmatvedības pakalpojumu sniedzēju. Daži no tiem var apstrādāt datus ārpus ES, izmantojot ES standarta līguma klauzulas vai ES-ASV datu privātuma regulējumu.
 
 ## Tavas tiesības
 
@@ -139,7 +139,7 @@ SIA "RLKIVD", reg. no. LV40203518919, legal address: Druvienas iela 18-20, Riga,
 
 ## What data we process
 
-- Contact data: your name, email, phone and message when you write to us, call us or use the event enquiry or sign-up button. The website forms open your own email app, and we only receive what you send.
+- Contact data: your name, email, phone and message when you write to us, call us or use the event enquiry or sign-up button. The website forms send your message to our email through the Web3Forms service. We only receive what you type into the form.
 - Event and VIP room bookings: date, group size, contact person and payment details for the invoice.
 - Website usage data: if you accept analytics cookies, Google Analytics 4 collects data about the pages you visit, your device and approximate location.
 - Ticket purchases: tickets are sold on shop.aula.lv. The ticket seller processes that data under its own privacy policy.
@@ -166,7 +166,7 @@ You can change your choice at any time with the "Cookie settings" link in the fo
 
 ## Who we share data with
 
-Only the Players Club team sees your data. We use these service providers: Google (email, Analytics, Maps), Cloudflare (website hosting) and our accounting provider. Some of them may process data outside the EU under the EU Standard Contractual Clauses or the EU-US Data Privacy Framework.
+Only the Players Club team sees your data. We use these service providers: Google (email, Analytics, Maps), Cloudflare (website hosting), Web3Forms (form delivery) and our accounting provider. Some of them may process data outside the EU under the EU Standard Contractual Clauses or the EU-US Data Privacy Framework.
 
 ## Your rights
 
@@ -190,7 +190,7 @@ Tu vari izmantot vietni, lai uzzinātu par Players Club spēlēm, klubiem, cenā
 
 ## Biļetes un apmeklējums
 
-Biļetes pārdod shop.aula.lv, un pirkumam piemēro biļešu tirgotāja noteikumus. Klubos ievēro iekšējās kārtības noteikumus: ieeja no 14 gadu vecuma, piektdienās un sestdienās no 18:00 tikai 18+, līdzi jāņem personu apliecinošs dokuments. Savu ēdienu ienest nedrīkst, izņemot dzimšanas dienas torti. Vairāk - lapā BUJ.
+Biļetes pārdod shop.aula.lv, un pirkumam piemēro biļešu tirgotāja noteikumus. Klubos ievēro iekšējās kārtības noteikumus: ieeja no 14 gadu vecuma (svētdienās no 10 gadu vecuma), piektdienās un sestdienās no 18:00 tikai 18+, līdzi jāņem personu apliecinošs dokuments. Savu ēdienu ienest nedrīkst, izņemot dzimšanas dienas torti. Vairāk - lapā BUJ.
 
 ## Informācijas precizitāte
 
@@ -221,7 +221,7 @@ You may use the website to learn about Players Club games, venues, prices and ev
 
 ## Tickets and visits
 
-Tickets are sold on shop.aula.lv, and the ticket seller's terms apply to your purchase. At the venues our house rules apply: entry from age 14, 18+ only on Fridays and Saturdays from 18:00, and please bring ID. You can't bring your own food, except a birthday cake. See the FAQ for more.
+Tickets are sold on shop.aula.lv, and the ticket seller's terms apply to your purchase. At the venues our house rules apply: entry from age 14 (from age 10 on Sundays), 18+ only on Fridays and Saturdays from 18:00, and please bring ID. You can't bring your own food, except a birthday cake. See the FAQ for more.
 
 ## Accuracy
 

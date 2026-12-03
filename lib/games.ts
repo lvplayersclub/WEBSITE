@@ -1,13 +1,13 @@
 import type {Game,SiteContent} from './types';
 const entries=[
- ['darts','Šautriņas','Darts','Precizitāte, punkti un draudzīga sacensība — pārbaudi savu trāpīgumu.','Aim for the bullseye and challenge your friends to a game.'],
+ ['darts','Šautriņas','Darts','Mērķē centrā un sacenties ar draugiem par punktiem.','Aim for the bullseye and challenge your friends to a game.'],
  ['pool','Biljards','Pool','Izplāno nākamo sitienu un izaicini draugus uz partiju.','Plan your next shot and challenge your friends to a round.'],
  ['racing','Auto simulators','Racing simulator','Sēdies pie stūres un izmēģini savas braukšanas prasmes virtuālajā trasē.','Take the wheel and test your driving skills on a virtual track.'],
  ['table-tennis','Galda teniss','Table tennis','Ātra bumbiņa, asas reakcijas un vēl viena izspēle.','Fast rallies, quick reactions and one more round.'],
  ['air-hockey','Gaisa hokejs','Air hockey','Aizstāvi savus vārtus un raidī ripu pretinieka pusē.','Defend your goal and send the puck flying past your opponent.'],
  ['xbox','Xbox','Xbox','Izvēlies spēli un pievienojies konsoles spēļu izaicinājumam.','Pick a game and join the console gaming challenge.'],
  ['playstation','PlayStation','PlayStation','Paņem kontrolieri un izbaudi spēļu vakaru kopā ar savējiem.','Grab a controller and enjoy a gaming night with your people.'],
- ['seated-football','Sēžamais futbols','Seated football','Futbols citā formātā — sēdies spēlē un izaicini draugus.','Football with a twist — take a seat and challenge your friends.'],
+ ['seated-football','Sēžamais futbols','Seated football','Futbols citā formātā - apsēdies un izaicini draugus.','Football with a twist — take a seat and challenge your friends.'],
  ['novuss','Novuss','Novuss','Klasiska spēle, kur precizitāte satiekas ar taktiku.','A classic game where accuracy meets tactics.'],
  ['arcades','Arkādes','Arcade games','Atklāj arkāžu izaicinājumus un mēģini pārspēt savu rezultātu.','Explore arcade challenges and try to beat your best score.']
 ];
