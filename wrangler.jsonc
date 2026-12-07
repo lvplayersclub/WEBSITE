@@ -7,15 +7,36 @@
     "nodejs_compat"
   ],
   "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "lvplayersclub.lv",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.lvplayersclub.lv",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./public",
-    "run_worker_first": true
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      "!/_next/static/*",
+      "!/assets/*",
+      "!/favicon.ico",
+      "!/favicon-48.png",
+      "!/apple-touch-icon.png",
+      "!/icon-192.png",
+      "!/icon-512.png",
+      "!/site.webmanifest"
+    ]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "playersclub-content",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "19e51059-4ccd-4ad3-8c2f-23e55bc9f734",
       "migrations_dir": "drizzle"
     }
   ],
@@ -25,6 +46,11 @@
       "bucket_name": "playersclub-uploads"
     }
   ],
+  "vars": {
+    "GA_MEASUREMENT_ID": "",
+    "SITE_NOINDEX": "0",
+    "HTML_CACHE_SECONDS": "120"
+  },
   "observability": {
     "enabled": true
   }
