@@ -1,5 +1,7 @@
 name: Deploy to Cloudflare
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,6 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # Runs only after Cloudflare is set up: GitHub > Settings > Secrets and variables > Actions > Variables > DEPLOY_ENABLED = true
+    if: ${{ vars.DEPLOY_ENABLED == 'true' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     environment: production
     env:

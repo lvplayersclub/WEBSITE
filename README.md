@@ -1,5 +1,7 @@
 # Players Club mājaslapa
 
+> **Palaišana un SEO (RealRank, 2026-12):** skat. [docs/LAUNCH.md](docs/LAUNCH.md). Instrukcija lapas rediģēšanai: [docs/KLIENTA-INSTRUKCIJA.md](docs/KLIENTA-INSTRUKCIJA.md). Lapas tehniskais SEO: sitemap.xml, robots.txt, hreflang + canonical, JSON-LD schema, 301 pāradresācijas no vecās lapas, Cloudflare kešošana, GA4 + Consent Mode v2.
+
 Patstāvīgi palaižama Players Club mājaslapa ar LV/EN saturu, lokāciju un spēļu lapām, pasākumiem, ēdienkartēm un administratora redaktoru.
 
 Publiskās lapas atveras bez paroles. `/admin` un `/admin/preview` (Editing mode), kā arī satura rediģēšanas un failu augšupielādes API ir aizsargāti ar administratora pieslēgšanos.
