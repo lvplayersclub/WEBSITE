@@ -315,3 +315,58 @@ button.pc-addcal-btn{font:inherit;cursor:pointer}
 @media (max-width:1400px) and (min-width:961px){.website .desktop-nav{gap:16px;font-size:16px}.website .header-actions{gap:14px}.website .nav-party{padding:7px 13px}}@media (max-width:1280px) and (min-width:961px){.website .desktop-nav{gap:13px;font-size:15px}.website .site-header{gap:14px}}
 @media (max-width:1240px) and (min-width:961px){.website .nav-party{display:none}}
 @media (min-width:661px){.website .pc-price-notes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Homepage offers: simple list with small photos (design D, Martins 2026-12-29) */
+.pc-offers{border-top:1px solid var(--line)}
+.website .pc-offers h2{font-size:50px;line-height:.95;margin:0 0 28px}
+.pc-offers ul{list-style:none;margin:0;padding:0;border-bottom:1px solid #4d543a}
+.pc-offers ul>li{border-top:1px solid #4d543a;padding:20px 0;scroll-margin-top:70px}
+.pc-offer-row{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr) auto 178px;align-items:center;gap:14px 28px}
+.pc-offer-row>img,.pc-offer-noimg{width:100%;height:122px;object-fit:cover;border-radius:12px;background:#15190f}
+.pc-offer-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.website .pc-offers h3{margin:0;font-size:32px;line-height:1;letter-spacing:-.01em;font-weight:800;text-transform:uppercase}
+.website .pc-offers p{margin:0;font-size:15px;line-height:1.5;color:#c7c8bb}.website .pc-offers .pc-offer-when{font-weight:700;color:var(--cream)}
+.pc-offer-badge{grid-column:3;font-family:var(--display);font-weight:800;font-size:32px;line-height:1;color:var(--yellow);text-align:right}
+.pc-offer-toggle,.pc-offer-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border:1.5px solid var(--yellow);border-radius:16px;background:transparent;color:var(--yellow);font:inherit;font-size:14px;font-weight:700;line-height:1.2;cursor:pointer;transition:background .2s,color .2s}
+.pc-offer-toggle{grid-column:4;padding:0 12px}.pc-offer-toggle::after{content:'';position:absolute;inset:-20px 0}
+.pc-offer-toggle[aria-expanded=true],.pc-offer-btn:not(.is-ghost){background:var(--yellow);color:var(--black)}
+@media (hover:hover){.pc-offer-toggle:hover,.pc-offer-btn.is-ghost:hover{background:var(--yellow);color:var(--black)}.pc-offer-btn:not(.is-ghost):hover{background:var(--cream);border-color:var(--cream)}}
+.pc-offer-panel{margin-top:20px;background:#1b2113;border-radius:16px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}.pc-offer-panel[hidden]{display:none}
+.pc-offer-panel>div:first-child{flex:1 1 420px;min-width:0}
+.pc-offer-panel ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.55}.website .pc-offers .pc-offer-panel p{margin-top:12px;font-size:14px;line-height:1.6;white-space:pre-line}
+.pc-offer-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:960px){.pc-offer-row{grid-template-columns:150px minmax(0,1fr) auto 150px;gap:14px 20px}.pc-offer-row>img,.pc-offer-noimg{height:104px}}
+@media (max-width:760px){
+ .website .pc-offers h2{font-size:40px;margin-bottom:22px}.pc-offers ul>li{padding:18px 0}
+ .pc-offer-row{grid-template-columns:104px minmax(0,1fr) auto;align-items:start;gap:14px}.pc-offer-row>img,.pc-offer-noimg{height:128px}
+ .pc-offer-main{grid-column:2/-1}.website .pc-offers h3{font-size:28px}.website .pc-offers p{font-size:14px}
+ .pc-offer-badge{grid-column:1/3;grid-row:2;align-self:center;text-align:left;font-size:28px}.pc-offer-toggle{grid-column:3;grid-row:2;min-width:164px}
+ .pc-offer-panel{margin-top:16px;padding:20px}.pc-offer-panel>div:first-child{flex:0 0 100%}
+}
+/* Screen the visitor shows at the desk */
+.pc-desk{width:min(430px,100vw);max-width:none;height:min(860px,100dvh);max-height:none;margin:auto;padding:0;border:0;border-radius:20px;background:var(--yellow);color:var(--black);overflow:auto}
+.pc-desk::backdrop{background:#0b0c0aeb}
+.pc-desk-in{box-sizing:border-box;min-height:100%;padding:16px 24px 28px;display:flex;flex-direction:column}
+.pc-desk-top{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px}
+.pc-desk-top button{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;min-height:44px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pc-desk button:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+.website .pc-desk h2{margin:18px 0 0;font-size:clamp(44px,17vw,72px);line-height:.88}
+.website .pc-desk p{margin:0;color:inherit;font-size:16px;line-height:1.45;font-weight:600}
+.website .pc-desk .pc-desk-where{margin-top:16px;font-size:18px}
+.pc-desk-box{margin-top:24px;background:var(--black);color:var(--yellow);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:20px}
+.pc-desk-box b{font-family:var(--display);font-weight:800;font-size:clamp(56px,22vw,96px);line-height:.9;letter-spacing:-.02em;overflow-wrap:anywhere}
+.website .pc-desk .pc-desk-box p{color:var(--cream);font-weight:500;font-size:17px}
+.pc-desk-clock{margin:22px 0 24px;padding-top:16px;border-top:2px solid var(--black);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 12px}
+.pc-desk-clock time{display:block;font-family:var(--display);font-weight:800;font-size:54px;line-height:.95;font-variant-numeric:tabular-nums}
+.website .pc-desk .pc-desk-state{background:var(--black);color:var(--yellow);border-radius:12px;padding:10px 12px;font-weight:700;white-space:nowrap}
+.website .pc-desk .pc-desk-state.is-off{background:#b3261e;color:#fff}
+.website .pc-desk .pc-desk-note{margin-top:auto;font-size:17px}
+@media (max-width:480px){.pc-desk{width:100vw;height:100dvh;border-radius:0}}
+/* Admin: switch for the whole offers section */
+.admin-section-switch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;border:2px solid #696c5d;background:#181d10;padding:16px 24px;margin:0 0 22px}.admin-section-switch.is-on{border-color:var(--yellow)}
+.admin-section-switch>div{flex:1 1 420px;min-width:0}.admin-form .admin-section-switch .checklabel{font-size:18px;font-weight:700;margin:0}.admin-section-switch .admin-help{margin:4px 0 0}
+.admin-days{display:flex;flex-wrap:wrap;gap:2px 20px;margin-bottom:10px}.admin-form .admin-days .checklabel{margin:0}
+/* Header while the "Piedāvājumi" menu item is shown: one more item must fit on one line. No change when the section is off. */
+@media (min-width:1421px) and (max-width:1520px){.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .desktop-nav{gap:16px;font-size:16px}}
+@media (min-width:1241px) and (max-width:1420px){.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .desktop-nav{gap:12px;font-size:15px}.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .header-actions{gap:10px}}
+@media (min-width:1241px) and (max-width:1340px){.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .desktop-nav{gap:10px;font-size:14px}.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .nav-party>span{font-size:12px}}
+@media (min-width:961px) and (max-width:1010px){.website .site-header:has(.desktop-nav a[href$="#piedavajumi"]) .desktop-nav{gap:10px;font-size:14px}}

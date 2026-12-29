@@ -6,6 +6,7 @@ import {env} from 'cloudflare:workers';
 import Website from '@/app/website';
 import {pages,pageSeo,categories,categoryPath,locName,abs,SITE_URL,type Lang,type PageKey} from '@/lib/site';
 import {todayRiga} from '@/lib/calendar';
+import {visibleOffers} from '@/lib/offers';
 import * as schema from '@/lib/schema';
 import type {SiteContent} from '@/lib/types';
 export const dynamic='force-dynamic';
@@ -33,7 +34,7 @@ export default async function Page({params}:{params:Promise<{path?:string[]}>}){
  if(r.view==='news')nodes.push(...schema.events(content,lang,today));
  if(r.view==='faq')nodes.push(schema.faqPage(lang));
  if(r.view==='game'){const g=content.games?.find(x=>x.id===r.gameId);if(g)nodes.push(schema.gameItem(g,lang,abs(gamePath(g,lang))))}
- return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:schema.graph(nodes)}}/><Website content={{...content,locations:content.locations.filter(l=>l.published),events:content.events.filter(e=>e.published)}} initialLang={lang} view={r.view} gameId={r.gameId} locationId={r.locationId} categoryId={r.categoryId} today={today}/></>;
+ return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:schema.graph(nodes)}}/><Website content={{...content,locations:content.locations.filter(l=>l.published),events:content.events.filter(e=>e.published),offers:visibleOffers(content,today)}} initialLang={lang} view={r.view} gameId={r.gameId} locationId={r.locationId} categoryId={r.categoryId} today={today}/></>;
 }
 export async function generateMetadata({params}:{params:Promise<{path?:string[]}>}){
  const {path=[]}=await params;const {content}=await readContent();const r=resolve(path,content);

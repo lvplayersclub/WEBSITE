@@ -1,7 +1,7 @@
 /**
  * Google Analytics 4 + Consent Mode v2 (basic mode: gtag.js loads only after the visitor accepts analytics).
  * The GA4 Measurement ID comes from the Worker variable GA_MEASUREMENT_ID (wrangler.jsonc "vars" or Cloudflare dashboard).
- * Tracked events: buy_ticket (shop.aula.lv), phone_click, email_click, add_to_calendar, event_signup, event_enquiry.
+ * Tracked events: buy_ticket (shop.aula.lv), phone_click, email_click, add_to_calendar, event_signup, event_enquiry, offer_open, offer_show, offer_link.
  */
 export function analyticsScript(id:string){const safe=/^G-[A-Z0-9]{4,20}$/.test(id)?id:'';return `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
